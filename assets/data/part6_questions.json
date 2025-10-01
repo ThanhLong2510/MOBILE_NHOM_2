@@ -1,0 +1,187 @@
+{
+  "part_info": {
+    "part": 6,
+    "name": "Part 6: Text Completion",
+    "description": "Điền từ/câu vào chỗ trống trong đoạn văn",
+    "total_questions": 16,
+    "time_limit_minutes": 10
+  },
+  "passages": [
+    {
+      "passage_id": 1,
+      "passage_title": "Job Application Email",
+      "passage_text": "Dear Ms. Johnson,\n\nThank you for your interest in our company. We were impressed by your qualifications and experience. _____(131), we would like to schedule an interview with you next week.\n\nThe interview will take place _____(132) our downtown office on Tuesday, March 15th at 2:00 PM. Please bring your resume and any relevant certificates.\n\n_____(133) you have any questions, please don't hesitate to contact me.\n\n_____(134)\n\nSincerely,\nHR Department",
+      "questions": [
+        {
+          "question_number": 131,
+          "blank_position": 1,
+          "choices": ["(A) However", "(B) Therefore", "(C) Meanwhile", "(D) Otherwise"],
+          "correct_answer": 1,
+          "explanation": "'Therefore' thể hiện kết quả logic từ việc ấn tượng với năng lực ứng viên.",
+          "skill_focus": "text_coherence"
+        },
+        {
+          "question_number": 132,
+          "blank_position": 2,
+          "choices": ["(A) in", "(B) at", "(C) on", "(D) by"],
+          "correct_answer": 1,
+          "explanation": "Dùng 'at' với địa điểm cụ thể như 'our downtown office'.",
+          "skill_focus": "prepositions"
+        },
+        {
+          "question_number": 133,
+          "blank_position": 3,
+          "choices": ["(A) If", "(B) Unless", "(C) Although", "(D) Because"],
+          "correct_answer": 0,
+          "explanation": "'If' phù hợp cho câu điều kiện về việc có thắc mắc hay không.",
+          "skill_focus": "conditional_sentences"
+        },
+        {
+          "question_number": 134,
+          "blank_position": 4,
+          "choices": [
+            "(A) We look forward to hearing from you.",
+            "(B) Thank you for your time and consideration.",
+            "(C) Please confirm your attendance by email.",
+            "(D) The position requires immediate availability."
+          ],
+          "correct_answer": 2,
+          "explanation": "Câu yêu cầu xác nhận tham dự phù hợp với ngữ cảnh lịch hẹn phỏng vấn.",
+          "skill_focus": "context_understanding"
+        }
+      ]
+    },
+    {
+      "passage_id": 2,
+      "passage_title": "Office Renovation Notice",
+      "passage_text": "OFFICE RENOVATION NOTICE\n\nDear Staff,\n\nWe are excited to announce that our office will undergo major renovations _____(135) the next three months. The renovations will begin on Monday, April 1st.\n\n_____(136) this period, some areas of the office may be temporarily inaccessible. We will do our best to minimize disruption to daily operations.\n\nEmployees working in the affected areas will be _____(137) to temporary workspaces on the second floor. All necessary equipment will be moved over the weekend.\n\n_____(138) We appreciate your patience and cooperation during this time.\n\nBest regards,\nFacilities Management",
+      "questions": [
+        {
+          "question_number": 135,
+          "blank_position": 1,
+          "choices": ["(A) during", "(B) within", "(C) throughout", "(D) over"],
+          "correct_answer": 3,
+          "explanation": "'Over the next three months' là cách diễn đạt thời gian tương lai thông dụng.",
+          "skill_focus": "time_expressions"
+        },
+        {
+          "question_number": 136,
+          "blank_position": 2,
+          "choices": ["(A) While", "(B) During", "(C) Since", "(D) Until"],
+          "correct_answer": 1,
+          "explanation": "'During this period' chỉ khoảng thời gian xảy ra sự việc.",
+          "skill_focus": "time_expressions"
+        },
+        {
+          "question_number": 137,
+          "blank_position": 3,
+          "choices": ["(A) relocated", "(B) relocating", "(C) relocate", "(D) relocation"],
+          "correct_answer": 0,
+          "explanation": "Câu bị động cần past participle 'relocated'.",
+          "skill_focus": "passive_voice"
+        },
+        {
+          "question_number": 138,
+          "blank_position": 4,
+          "choices": [
+            "(A) Updates will be provided weekly via email.",
+            "(B) The renovation budget has been approved.",
+            "(C) New furniture will be installed next month.",
+            "(D) Please direct all questions to your supervisor."
+          ],
+          "correct_answer": 0,
+          "explanation": "Thông tin về cập nhật hàng tuần phù hợp với bối cảnh thông báo sửa chữa.",
+          "skill_focus": "context_understanding"
+        }
+      ]
+    },
+    {
+      "passage_id": 3,
+      "passage_title": "Product Recall Notice",
+      "passage_text": "IMPORTANT PRODUCT RECALL\n\nWe are issuing a voluntary recall of our XJ-2000 blenders _____(139) between January and March 2024. A small number of units may have a defective switch that could pose a safety risk.\n\nCustomers who purchased this model _____(140) return it to any of our retail locations for a full refund or replacement. No receipt is required.\n\nWe sincerely apologize for any _____(141) this may cause. Customer safety is our top priority, and we are taking immediate action to address this issue.\n\n_____(142)\n\nFor more information, please visit our website or call our customer service hotline at 1-800-555-0123.\n\nThank you for your understanding.",
+      "questions": [
+        {
+          "question_number": 139,
+          "blank_position": 1,
+          "choices": ["(A) manufacture", "(B) manufactured", "(C) manufacturing", "(D) to manufacture"],
+          "correct_answer": 1,
+          "explanation": "Past participle 'manufactured' bổ nghĩa cho 'blenders'.",
+          "skill_focus": "participles"
+        },
+        {
+          "question_number": 140,
+          "blank_position": 2,
+          "choices": ["(A) should", "(B) must", "(C) might", "(D) would"],
+          "correct_answer": 0,
+          "explanation": "'Should' thể hiện lời khuyên mạnh mẽ trong ngữ cảnh thu hồi sản phẩm.",
+          "skill_focus": "modal_verbs"
+        },
+        {
+          "question_number": 141,
+          "blank_position": 3,
+          "choices": ["(A) convenient", "(B) convenience", "(C) inconvenience", "(D) inconvenient"],
+          "correct_answer": 2,
+          "explanation": "Danh từ 'inconvenience' sau 'any' chỉ sự bất tiện.",
+          "skill_focus": "word_forms"
+        },
+        {
+          "question_number": 142,
+          "blank_position": 4,
+          "choices": [
+            "(A) We value your continued patronage.",
+            "(B) The product is currently out of stock.",
+            "(C) New models will be available next year.",
+            "(D) Please keep your receipt for warranty purposes."
+          ],
+          "correct_answer": 0,
+          "explanation": "Câu cảm ơn sự ủng hộ phù hợp với tone lời xin lỗi trong thông báo thu hồi.",
+          "skill_focus": "context_understanding"
+        }
+      ]
+    },
+    {
+      "passage_id": 4,
+      "passage_title": "Training Workshop Announcement",
+      "passage_text": "PROFESSIONAL DEVELOPMENT WORKSHOP\n\nWe are pleased to announce a leadership training workshop for all managers and supervisors. The workshop will be conducted _____(143) Dr. Sarah Martinez, an internationally recognized expert in organizational leadership.\n\nThe two-day workshop will cover essential topics _____(144) strategic planning, team motivation, and conflict resolution. Participants will engage in interactive exercises and case studies.\n\nRegistration is required and space is limited. _____(145) interested in attending should complete the online registration form by Friday, May 10th.\n\n_____(146)\n\nFor questions about the workshop content, please contact the Human Resources department.\n\nWe look forward to your participation.",
+      "questions": [
+        {
+          "question_number": 143,
+          "blank_position": 1,
+          "choices": ["(A) from", "(B) by", "(C) with", "(D) to"],
+          "correct_answer": 1,
+          "explanation": "'Conducted by' là cách diễn đạt đúng, chỉ người thực hiện.",
+          "skill_focus": "prepositions"
+        },
+        {
+          "question_number": 144,
+          "blank_position": 2,
+          "choices": ["(A) include", "(B) includes", "(C) including", "(D) included"],
+          "correct_answer": 2,
+          "explanation": "'Including' giới thiệu danh sách các chủ đề.",
+          "skill_focus": "participles"
+        },
+        {
+          "question_number": 145,
+          "blank_position": 3,
+          "choices": ["(A) Anyone", "(B) Everyone", "(C) Someone", "(D) No one"],
+          "correct_answer": 0,
+          "explanation": "'Anyone interested' = bất kỳ ai quan tâm, phù hợp với ngữ cảnh mở.",
+          "skill_focus": "pronouns"
+        },
+        {
+          "question_number": 146,
+          "blank_position": 4,
+          "choices": [
+            "(A) Lunch and refreshments will be provided.",
+            "(B) The workshop has been cancelled due to low enrollment.",
+            "(C) Previous participants gave excellent feedback.",
+            "(D) Registration fees are non-refundable."
+          ],
+          "correct_answer": 0,
+          "explanation": "Thông tin về bữa trưa là chi tiết logistics phù hợp với thông báo workshop.",
+          "skill_focus": "context_understanding"
+        }
+      ]
+    }
+  ]
+}

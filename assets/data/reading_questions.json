@@ -1,0 +1,89 @@
+{
+  "test_info": {
+    "id": "reading_practice_1", 
+    "name": "Reading Practice Test 1",
+    "description": "Bài luyện tập đọc cơ bản",
+    "total_questions": 100,
+    "duration_minutes": 75
+  },
+  "questions": [
+    {
+      "part": 5,
+      "question_number": 101,
+      "question_text": "The meeting will be held _____ the conference room.",
+      "choices": [
+        "(A) in",
+        "(B) on", 
+        "(C) at",
+        "(D) by"
+      ],
+      "correct_answer": 0,
+      "explanation": "Sử dụng 'in' cho không gian kín như phòng họp.",
+      "skill_focus": "prepositions",
+      "grammar_point": "preposition_of_place"
+    },
+    {
+      "part": 5,
+      "question_number": 102,
+      "question_text": "The company _____ its profits significantly last year.",
+      "choices": [
+        "(A) increase",
+        "(B) increased",
+        "(C) increasing", 
+        "(D) to increase"
+      ],
+      "correct_answer": 1,
+      "explanation": "Cần thì quá khứ 'increased' với 'last year'.",
+      "skill_focus": "verb_tenses",
+      "grammar_point": "past_tense"
+    },
+    {
+      "part": 6,
+      "question_number": 131,
+      "question_text": "Dear Ms. Johnson, Thank you for your interest in our company. _____, we would like to schedule an interview with you next week.",
+      "passage_text": "Dear Ms. Johnson,\n\nThank you for your interest in our company. We were impressed by your qualifications and experience. _____, we would like to schedule an interview with you next week.\n\nPlease let us know your availability.\n\nSincerely,\nHR Department",
+      "choices": [
+        "(A) However",
+        "(B) Therefore",
+        "(C) Meanwhile",
+        "(D) Otherwise"
+      ],
+      "correct_answer": 1,
+      "explanation": "'Therefore' thể hiện kết quả logic từ việc ấn tượng với năng lực ứng viên.",
+      "skill_focus": "text_coherence",
+      "grammar_point": "transition_words"
+    },
+    {
+      "part": 7,
+      "question_number": 147,
+      "question_text": "What is the purpose of this email?",
+      "passage_text": "Subject: Office Renovation Update\n\nDear Team,\n\nI am writing to inform you that the office renovation project will begin on Monday, March 15th. During this time, we will be relocating to temporary workspaces on the second floor.\n\nPlease pack your personal items and essential documents by Friday. IT support will help transfer computer equipment over the weekend.\n\nThe renovation is expected to take three weeks. We appreciate your patience during this transition.\n\nBest regards,\nOffice Manager",
+      "choices": [
+        "(A) To announce a new policy",
+        "(B) To inform about office changes", 
+        "(C) To request overtime work",
+        "(D) To schedule a team meeting"
+      ],
+      "correct_answer": 1,
+      "explanation": "Email thông báo về việc sửa chữa văn phòng và chuyển chỗ làm việc tạm thời.",
+      "skill_focus": "email_purpose",
+      "document_type": "business_email"
+    },
+    {
+      "part": 7,
+      "question_number": 148,
+      "question_text": "When will the renovation be completed?",
+      "passage_text": "Subject: Office Renovation Update\n\nDear Team,\n\nI am writing to inform you that the office renovation project will begin on Monday, March 15th. During this time, we will be relocating to temporary workspaces on the second floor.\n\nPlease pack your personal items and essential documents by Friday. IT support will help transfer computer equipment over the weekend.\n\nThe renovation is expected to take three weeks. We appreciate your patience during this transition.\n\nBest regards,\nOffice Manager",
+      "choices": [
+        "(A) March 15th",
+        "(B) This Friday",
+        "(C) Around April 5th",
+        "(D) Next weekend"
+      ],
+      "correct_answer": 2,
+      "explanation": "Bắt đầu 15/3, kéo dài 3 tuần = khoảng 5/4.",
+      "skill_focus": "detail_comprehension",
+      "document_type": "business_email"
+    }
+  ]
+}

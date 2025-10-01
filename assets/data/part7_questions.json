@@ -1,0 +1,246 @@
+{
+  "part_info": {
+    "part": 7,
+    "name": "Part 7: Reading Comprehension",
+    "description": "Đọc và trả lời câu hỏi về nội dung",
+    "total_questions": 15,
+    "time_limit_minutes": 25
+  },
+  "passages": [
+    {
+      "passage_id": 1,
+      "passage_type": "single",
+      "passage_title": "Email về sửa chữa văn phòng",
+      "passage_text": "Subject: Office Renovation Update\n\nDear Team,\n\nI am writing to inform you that the office renovation project will begin on Monday, March 15th. During this time, we will be relocating to temporary workspaces on the second floor.\n\nPlease pack your personal items and essential documents by Friday. IT support will help transfer computer equipment over the weekend.\n\nThe renovation is expected to take three weeks. We appreciate your patience during this transition.\n\nBest regards,\nOffice Manager",
+      "questions": [
+        {
+          "question_number": 147,
+          "question_text": "What is the main purpose of this email?",
+          "choices": [
+            "(A) To announce a new policy",
+            "(B) To inform about office changes",
+            "(C) To request overtime work",
+            "(D) To schedule a team meeting"
+          ],
+          "correct_answer": 1,
+          "explanation": "Email thông báo về việc sửa chữa văn phòng và chuyển chỗ làm việc tạm thời.",
+          "skill_focus": "main_idea"
+        },
+        {
+          "question_number": 148,
+          "question_text": "When will the renovation be completed?",
+          "choices": [
+            "(A) March 15th",
+            "(B) This Friday",
+            "(C) Around April 5th",
+            "(D) Next weekend"
+          ],
+          "correct_answer": 2,
+          "explanation": "Bắt đầu 15/3, kéo dài 3 tuần = khoảng 5/4.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 149,
+          "question_text": "What should employees do by Friday?",
+          "choices": [
+            "(A) Move to the second floor",
+            "(B) Pack personal belongings",
+            "(C) Contact IT support",
+            "(D) Complete the renovation"
+          ],
+          "correct_answer": 1,
+          "explanation": "Email yêu cầu đóng gói đồ dùng cá nhân và tài liệu quan trọng trước thứ 6.",
+          "skill_focus": "detail_comprehension"
+        }
+      ]
+    },
+    {
+      "passage_id": 2,
+      "passage_type": "single",
+      "passage_title": "Quảng cáo sản phẩm",
+      "passage_text": "NEW! EcoClean All-Purpose Cleaner\n\nRevolutionize your cleaning routine with our environmentally friendly formula!\n\n✓ 99.9% effective against bacteria and viruses\n✓ Made from 100% natural ingredients\n✓ Safe for children and pets\n✓ Biodegradable packaging\n\nSpecial Launch Offer:\nBuy 2 bottles and get the 3rd one FREE!\nOffer valid until March 31st\n\nAvailable at all major supermarkets and online at www.ecoclean.com\n\nFor bulk orders (50+ bottles), contact our sales team at sales@ecoclean.com for special pricing.\n\nCustomer satisfaction guaranteed or your money back!",
+      "questions": [
+        {
+          "question_number": 150,
+          "question_text": "What is special about EcoClean cleaner?",
+          "choices": [
+            "(A) It is the cheapest on the market",
+            "(B) It comes in various scents",
+            "(C) It is environmentally friendly",
+            "(D) It is only sold online"
+          ],
+          "correct_answer": 2,
+          "explanation": "Sản phẩm được quảng cáo là 'environmentally friendly' với thành phần tự nhiên.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 151,
+          "question_text": "How can customers get a discount?",
+          "choices": [
+            "(A) By ordering online only",
+            "(B) By buying in bulk quantities",
+            "(C) By purchasing before March 31st",
+            "(D) By contacting the sales team"
+          ],
+          "correct_answer": 2,
+          "explanation": "Khuyến mãi 'mua 2 tặng 1' có hiệu lực đến 31/3.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 152,
+          "question_text": "Who should contact sales@ecoclean.com?",
+          "choices": [
+            "(A) Customers with complaints",
+            "(B) People wanting product information",
+            "(C) Those interested in bulk orders",
+            "(D) Customers requesting refunds"
+          ],
+          "correct_answer": 2,
+          "explanation": "Email sales được dành cho đơn hàng số lượng lớn (50+ chai).",
+          "skill_focus": "detail_comprehension"
+        }
+      ]
+    },
+    {
+      "passage_id": 3,
+      "passage_type": "single",
+      "passage_title": "Thông báo thay đổi chính sách",
+      "passage_text": "POLICY UPDATE: Remote Work Guidelines\n\nEffective June 1st, employees may work remotely up to three days per week. This new policy applies to all full-time staff who have been with the company for at least six months.\n\nTo be eligible for remote work:\n• Your position must be suitable for remote work\n• You must maintain regular communication with your team\n• You need a reliable internet connection at home\n• Prior approval from your direct supervisor is required\n\nRemote work requests should be submitted through the HR portal at least one week in advance. Managers will review requests based on team needs and project deadlines.\n\nThis policy may be revised based on business requirements. Questions? Contact HR at hr@company.com",
+      "questions": [
+        {
+          "question_number": 153,
+          "question_text": "When will the new policy start?",
+          "choices": [
+            "(A) Immediately",
+            "(B) June 1st",
+            "(C) One week from now",
+            "(D) Six months from now"
+          ],
+          "correct_answer": 1,
+          "explanation": "Chính sách có hiệu lực từ ngày 1 tháng 6.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 154,
+          "question_text": "Who is NOT eligible for remote work?",
+          "choices": [
+            "(A) Full-time employees",
+            "(B) New employees with less than 6 months",
+            "(C) Employees with supervisor approval",
+            "(D) Staff with reliable internet"
+          ],
+          "correct_answer": 1,
+          "explanation": "Nhân viên mới dưới 6 tháng không đủ điều kiện làm việc từ xa.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 155,
+          "question_text": "How far in advance should requests be submitted?",
+          "choices": [
+            "(A) One day",
+            "(B) Three days",
+            "(C) One week",
+            "(D) One month"
+          ],
+          "correct_answer": 2,
+          "explanation": "Yêu cầu cần được nộp ít nhất một tuần trước.",
+          "skill_focus": "detail_comprehension"
+        }
+      ]
+    },
+    {
+      "passage_id": 4,
+      "passage_type": "single",
+      "passage_title": "Thư mời hội nghị",
+      "passage_text": "INTERNATIONAL BUSINESS CONFERENCE 2024\n\nYou are cordially invited to attend the 15th Annual International Business Conference, taking place October 15-17 at the Grand Hotel & Convention Center.\n\nThis year's theme: \"Innovation and Sustainability in Global Markets\"\n\nFeatured Speakers:\n• Dr. James Chen - Harvard Business School\n• Maria Rodriguez - CEO, GreenTech Industries\n• Prof. Emily Zhang - Stanford University\n\nEarly Bird Registration (until August 15): $450\nRegular Registration (after August 15): $550\n\nRegistration includes:\n✓ Access to all sessions and workshops\n✓ Conference materials and certificate\n✓ Breakfast and lunch daily\n✓ Welcome reception and networking dinner\n\nRegister online at www.ibconference2024.com or contact us at register@ibconference2024.com\n\nHotel accommodation available at special conference rate. Book by September 15 to secure discounted rooms.",
+      "questions": [
+        {
+          "question_number": 156,
+          "question_text": "What is the theme of the conference?",
+          "choices": [
+            "(A) Digital Marketing Strategies",
+            "(B) Innovation and Sustainability",
+            "(C) Leadership Development",
+            "(D) Financial Management"
+          ],
+          "correct_answer": 1,
+          "explanation": "Chủ đề là 'Innovation and Sustainability in Global Markets'.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 157,
+          "question_text": "How much can attendees save with early bird registration?",
+          "choices": [
+            "(A) $50",
+            "(B) $100",
+            "(C) $150",
+            "(D) $200"
+          ],
+          "correct_answer": 1,
+          "explanation": "Chênh lệch giữa $450 (early bird) và $550 (regular) là $100.",
+          "skill_focus": "inference"
+        },
+        {
+          "question_number": 158,
+          "question_text": "What is NOT included in the registration fee?",
+          "choices": [
+            "(A) Workshop sessions",
+            "(B) Daily lunch",
+            "(C) Hotel accommodation",
+            "(D) Welcome reception"
+          ],
+          "correct_answer": 2,
+          "explanation": "Chỗ ở khách sạn cần đặt riêng, không bao gồm trong phí đăng ký.",
+          "skill_focus": "detail_comprehension"
+        }
+      ]
+    },
+    {
+      "passage_id": 5,
+      "passage_type": "single",
+      "passage_title": "Đánh giá nhà hàng",
+      "passage_text": "Restaurant Review: The Garden Bistro\n\nBy Sarah Miller, Food Critic\n\nThe Garden Bistro, which opened last month in downtown, offers a delightful dining experience that combines fresh, locally-sourced ingredients with innovative culinary techniques.\n\nThe menu features seasonal dishes that change monthly. During my visit, I enjoyed the grilled salmon with herb butter ($32) and my companion raved about the mushroom risotto ($28). Both dishes were expertly prepared and beautifully presented.\n\nThe ambiance is elegant yet comfortable, with large windows overlooking a charming garden. Service was attentive without being intrusive - our server was knowledgeable about the menu and wine pairings.\n\nWhile prices are on the higher side, the quality of food and overall experience justify the cost. Reservations are highly recommended, especially for weekend dining.\n\nRating: 4.5/5 stars\n\nThe Garden Bistro is open Tuesday-Sunday, 5:30 PM - 10:00 PM. Closed Mondays.",
+      "questions": [
+        {
+          "question_number": 159,
+          "question_text": "What is the reviewer's overall opinion?",
+          "choices": [
+            "(A) Disappointed with the service",
+            "(B) Concerned about high prices",
+            "(C) Very positive about the experience",
+            "(D) Neutral about the food quality"
+          ],
+          "correct_answer": 2,
+          "explanation": "Reviewer cho 4.5/5 sao và nhận xét tích cực về món ăn, không gian, dịch vụ.",
+          "skill_focus": "main_idea"
+        },
+        {
+          "question_number": 160,
+          "question_text": "What does the reviewer recommend?",
+          "choices": [
+            "(A) Visiting on Mondays",
+            "(B) Arriving early without reservation",
+            "(C) Making a reservation in advance",
+            "(D) Ordering the most expensive dishes"
+          ],
+          "correct_answer": 2,
+          "explanation": "Reviewer khuyên nên đặt chỗ trước, đặc biệt vào cuối tuần.",
+          "skill_focus": "detail_comprehension"
+        },
+        {
+          "question_number": 161,
+          "question_text": "When is the restaurant closed?",
+          "choices": [
+            "(A) Sundays",
+            "(B) Mondays",
+            "(C) Weekends",
+            "(D) Tuesday evenings"
+          ],
+          "correct_answer": 1,
+          "explanation": "Nhà hàng đóng cửa vào thứ Hai.",
+          "skill_focus": "detail_comprehension"
+        }
+      ]
+    }
+  ]
+}

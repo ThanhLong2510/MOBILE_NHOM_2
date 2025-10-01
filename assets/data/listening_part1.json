@@ -1,0 +1,22 @@
+{
+  "part_info": {
+    "part_number": 1,
+    "name": "Part 1: Photographs",
+    "total_questions": 6,
+    "duration_minutes": 3
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "audio_path": "assets/audio/listening/part1/part1_q1.mp3",
+      "image_file": "assets/images/listening/part1/photo_1.jpg",
+      "correct_answer": 2,
+      "transcript": {
+        "A": "The man is opening the door.",
+        "B": "The woman is sitting at the desk.",
+        "C": "They are having a meeting.",
+        "D": "The room is empty."
+      }
+    }
+  ]
+}
