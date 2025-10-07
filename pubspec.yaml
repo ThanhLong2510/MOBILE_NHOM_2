@@ -18,7 +18,7 @@ dependencies:
   path_provider: ^2.1.1  
   path: ^1.9.1
   audioplayers: ^5.2.1
-  
+  convex_bottom_bar: ^3.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -31,10 +31,5 @@ flutter:
     - assets/images/
     - assets/data/
     - assets/audio/
-    - assets/audio/listening/part1/
-    - assets/audio/listening/part2/
-    - assets/audio/listening/part3/
-    - assets/audio/listening/part4/
-    - assets/images/listening/part1/
-    - assets/data/listening_part1.json
+
     

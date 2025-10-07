@@ -536,4 +536,66 @@ class DatabaseService {
       _database = null;
     }
   }
+
+  static Future<Map<String, dynamic>?> getUserById(int userId) async {
+  final db = await database;
+  final result = await db.query(
+    'users',
+    where: 'id = ?',
+    whereArgs: [userId],
+    limit: 1,
+  );
+  return result.isNotEmpty ? result.first : null;
+}
+
+static Future<void> updateUserLastLogin(int userId) async {
+  final db = await database;
+  await db.update(
+    'users',
+    {'last_login': DateTime.now().millisecondsSinceEpoch ~/ 1000},
+    where: 'id = ?',
+    whereArgs: [userId],
+  );
+}
+
+static Future<void> updateUser({
+  required int userId,
+  String? name,
+  String? avatarUrl,
+}) async {
+  final db = await database;
+  final Map<String, dynamic> updates = {};
+  
+  if (name != null) updates['name'] = name;
+  if (avatarUrl != null) updates['avatar_url'] = avatarUrl;
+  
+  if (updates.isNotEmpty) {
+    await db.update(
+      'users',
+      updates,
+      where: 'id = ?',
+      whereArgs: [userId],
+    );
+  }
+}
+
+static Future<void> deleteUser(int userId) async {
+  final db = await database;
+  
+  // Delete user data
+  await db.delete('user_answers', where: 'session_id IN (SELECT id FROM test_sessions WHERE user_id = ?)', whereArgs: [userId]);
+  await db.delete('test_sessions', where: 'user_id = ?', whereArgs: [userId]);
+  await db.delete('user_progress', where: 'user_id = ?', whereArgs: [userId]);
+  await db.delete('users', where: 'id = ?', whereArgs: [userId]);
+}
+
+static Future<void> updateUserPassword(int userId, String newPasswordHash) async {
+  final db = await database;
+  await db.update(
+    'users',
+    {'password_hash': newPasswordHash},
+    where: 'id = ?',
+    whereArgs: [userId],
+  );
+}
 }

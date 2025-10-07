@@ -30,42 +30,43 @@ class _Part1ScreenState extends State<Part1Screen> {
   
   int _currentQuestionIndex = 0;
   Map<int, String> _userAnswers = {};
+  Map<int, bool> _markedQuestions = {};
   
   final List<Map<String, dynamic>> _questions = [
     {
       'id': 1,
-      'imageUrl': 'assets/images/listening/part1/part1_q1.png',
-      'audioUrl': 'audio/listening/part1/part1_q1.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3',
       'correctAnswer': 'B',
     },
     {
       'id': 2,
-      'imageUrl': 'assets/images/listening/part1/part1_q2.png',
-      'audioUrl': 'audio/listening/part1/part1_q2.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.mp3',
       'correctAnswer': 'C',
     },
     {
       'id': 3,
-      'imageUrl': 'assets/images/listening/part1/part1_q3.png',
-      'audioUrl': 'audio/listening/part1/part1_q3.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.mp3',
       'correctAnswer': 'A',
     },
     {
       'id': 4,
-      'imageUrl': 'assets/images/listening/part1/part1_q4.png',
-      'audioUrl': 'audio/listening/part1/part1_q4.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.mp3',
       'correctAnswer': 'D',
     },
     {
       'id': 5,
-      'imageUrl': 'assets/images/listening/part1/part1_q5.png',
-      'audioUrl': 'audio/listening/part1/part1_q5.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.mp3',
       'correctAnswer': 'B',
     },
     {
       'id': 6,
-      'imageUrl': 'assets/images/listening/part1/part1_q6.png',
-      'audioUrl': 'audio/listening/part1/part1_q6.mp3',
+      'imageUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.png',
+      'audioUrl': 'https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.mp3',
       'correctAnswer': 'C',
     },
   ];
@@ -274,6 +275,214 @@ class _Part1ScreenState extends State<Part1Screen> {
     );
   }
 
+  void _toggleMarkQuestion() {
+    setState(() {
+      if (_markedQuestions[_currentQuestionIndex] == true) {
+        _markedQuestions.remove(_currentQuestionIndex);
+      } else {
+        _markedQuestions[_currentQuestionIndex] = true;
+      }
+    });
+  }
+
+  void _showQuestionNavigator() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setModalState) {
+          return Container(
+            height: MediaQuery.of(context).size.height * 0.7,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Danh sách câu hỏi',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: [
+                    _buildLegend(Colors.green, 'Đã trả lời', _userAnswers.length),
+                    _buildLegend(Colors.orange, 'Đánh dấu', _markedQuestions.length),
+                    _buildLegend(Colors.grey[300]!, 'Chưa trả lời', 
+                      _questions.length - _userAnswers.length),
+                  ],
+                ),
+                
+                const SizedBox(height: 16),
+                const Divider(),
+                const SizedBox(height: 8),
+                
+                Expanded(
+                  child: GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 5,
+                      childAspectRatio: 1,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                    ),
+                    itemCount: _questions.length,
+                    itemBuilder: (context, index) {
+                      final isAnswered = _userAnswers.containsKey(index);
+                      final isMarked = _markedQuestions[index] == true;
+                      final isCurrent = index == _currentQuestionIndex;
+                      
+                      Color bgColor;
+                      if (isAnswered) {
+                        bgColor = Colors.green;
+                      } else if (isMarked) {
+                        bgColor = Colors.orange;
+                      } else {
+                        bgColor = Colors.grey[300]!;
+                      }
+                      
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _currentQuestionIndex = index;
+                          });
+                          _playCurrentAudio();
+                          Navigator.pop(context);
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: bgColor,
+                            borderRadius: BorderRadius.circular(8),
+                            border: isCurrent
+                                ? Border.all(color: Colors.blue, width: 3)
+                                : null,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '${index + 1}',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: isAnswered || isMarked ? Colors.white : Colors.black87,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _showSubmitConfirmation();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4CAF50),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text(
+                      'Nộp bài',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildLegend(Color color, String label, int count) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 16,
+          height: 16,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+        const SizedBox(width: 4),
+        Text(
+          '$label ($count)',
+          style: const TextStyle(fontSize: 12),
+        ),
+      ],
+    );
+  }
+
+  void _showSubmitConfirmation() {
+    final unansweredCount = _questions.length - _userAnswers.length;
+    
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Xác nhận nộp bài'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Bạn đã làm: ${_userAnswers.length}/${_questions.length} câu'),
+            if (unansweredCount > 0) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Còn $unansweredCount câu chưa làm',
+                style: const TextStyle(
+                  color: Colors.red,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+            const SizedBox(height: 16),
+            const Text('Bạn có chắc muốn nộp bài không?'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Tiếp tục làm'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _finishTest();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF4CAF50),
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Nộp bài'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _selectAnswer(String answer) {
     setState(() {
       _userAnswers[_currentQuestionIndex] = answer;
@@ -328,6 +537,14 @@ class _Part1ScreenState extends State<Part1Screen> {
                 color: Color(0xFF4CAF50),
               ),
             ),
+            const SizedBox(height: 8),
+            Text(
+              'Số câu làm: ${_userAnswers.length}/${_questions.length}',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[600],
+              ),
+            ),
           ],
         ),
         actions: [
@@ -374,6 +591,25 @@ class _Part1ScreenState extends State<Part1Screen> {
         backgroundColor: const Color(0xFF4CAF50),
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: Icon(
+              _markedQuestions[_currentQuestionIndex] == true 
+                  ? Icons.flag 
+                  : Icons.flag_outlined,
+            ),
+            onPressed: _toggleMarkQuestion,
+            tooltip: 'Đánh dấu',
+          ),
+          IconButton(
+            icon: const Icon(Icons.grid_view),
+            onPressed: _showQuestionNavigator,
+            tooltip: 'Danh sách câu hỏi',
+          ),
+          IconButton(
+            icon: const Icon(Icons.check_circle_outline),
+            onPressed: _showSubmitConfirmation,
+            tooltip: 'Nộp bài',
+          ),
           if (widget.timeLimit > 0)
             Center(
               child: Padding(
@@ -424,13 +660,40 @@ class _Part1ScreenState extends State<Part1Screen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    'Câu ${_currentQuestionIndex + 1}/${_questions.length}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF4CAF50),
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Câu ${_currentQuestionIndex + 1}/${_questions.length}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF4CAF50),
+                        ),
+                      ),
+                      if (_markedQuestions[_currentQuestionIndex] == true)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.orange,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(Icons.flag, size: 14, color: Colors.white),
+                              SizedBox(width: 4),
+                              Text(
+                                'Đã đánh dấu',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   
@@ -509,7 +772,6 @@ class _Part1ScreenState extends State<Part1Screen> {
                           
                           Row(
                             children: [
-                              // Volume với slider luôn hiển thị
                               IconButton(
                                 icon: Icon(
                                   _isMuted || _volume == 0 
@@ -536,7 +798,6 @@ class _Part1ScreenState extends State<Part1Screen> {
                               
                               const SizedBox(width: 8),
                               
-                              // Play/Pause
                               Container(
                                 decoration: const BoxDecoration(
                                   color: Color(0xFF4CAF50),
@@ -554,7 +815,6 @@ class _Part1ScreenState extends State<Part1Screen> {
                               
                               const SizedBox(width: 8),
                               
-                              // Speed
                               IconButton(
                                 icon: const Icon(Icons.speed, size: 20),
                                 onPressed: _showSpeedDialog,

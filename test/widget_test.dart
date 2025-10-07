@@ -8,7 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toeic_practice_app/main.dart';
-import 'package:toeic_practice_app/screens/practice_parts/practice_parts_screen.dart';
+
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {

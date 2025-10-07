@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'part1_screen.dart';
-
+import 'part2_screen.dart';
 class ListeningPartTimerSelectionScreen extends StatefulWidget {
   final int partNumber;
   final String partName;
@@ -405,6 +405,13 @@ class _ListeningPartTimerSelectionScreenState
         );
         break;
       case 2:
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Part2Screen(timeLimit: selectedTimeLimit),
+        ),
+      );
+      break;
       case 3:
       case 4:
         ScaffoldMessenger.of(context).showSnackBar(
