@@ -5,16 +5,18 @@ import '../../config/colors.dart';
 import '../../services/auth_service.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  final VoidCallback? onLoginSuccess; // ← THÊM callback
+  
+  const ProfileScreen({
+    super.key,
+    this.onLoginSuccess,
+  });
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  State<ProfileScreen> createState() => ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+class ProfileScreenState extends State<ProfileScreen> {
   final List<Color> _avatarColors = [
     const Color(0xFF5B8DEF),
     const Color(0xFFFF9F66),
@@ -27,23 +29,10 @@ class _ProfileScreenState extends State<ProfileScreen> with AutomaticKeepAliveCl
   ];
 
   @override
-  void initState() {
-    super.initState();
-    // Refresh khi quay lại screen
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setState(() {});
-      }
-    });
-  }
-
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Refresh mỗi khi dependencies thay đổi
-    if (mounted) {
-      setState(() {});
-    }
+    // Force rebuild khi dependencies thay đổi
+    setState(() {});
   }
 
   Color _getAvatarColor() {
@@ -55,10 +44,15 @@ class _ProfileScreenState extends State<ProfileScreen> with AutomaticKeepAliveCl
     return AppColors.primary;
   }
 
+  // Public method để refresh từ bên ngoài
+  void refresh() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    super.build(context); // Required for AutomaticKeepAliveClientMixin
-    
     final user = AuthService.currentUser;
 
     if (user == null) {
@@ -280,7 +274,13 @@ class _ProfileScreenState extends State<ProfileScreen> with AutomaticKeepAliveCl
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () => context.push('/login'),
+                  onPressed: () async {
+                    await context.push('/login');
+                    if (mounted) {
+                      setState(() {});
+                      widget.onLoginSuccess?.call(); // ← Gọi callback
+                    }
+                  },
                   child: const Text('Login'),
                 ),
               ),
