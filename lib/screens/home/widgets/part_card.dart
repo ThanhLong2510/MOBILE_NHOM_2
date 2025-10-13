@@ -24,8 +24,14 @@ class PartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double progress = completedQuestions / totalQuestions;
-    final int percentage = (progress * 100).round();
+    final int safeTotal = totalQuestions <= 0 ? 1 : totalQuestions;
+    double progress = completedQuestions / safeTotal;
+    if (!progress.isFinite) progress = 0.0;
+    progress = progress.clamp(0.0, 1.0);
+
+    final int percent =
+        (progress.isFinite ? (progress * 100).round() : 0);
+
 
     return Card(
       elevation: 2,
@@ -82,7 +88,7 @@ class PartCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            '$percentage%',
+                            '$percent%',
                             style: GoogleFonts.inter(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,

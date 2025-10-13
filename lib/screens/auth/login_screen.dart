@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../config/colors.dart';
-import '../../services/auth_service.dart';
+import '../../services/firebase_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,27 +30,32 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _isLoading = true);
 
-    final result = await AuthService.login(
-      email: _emailController.text.trim(),
-      password: _passwordController.text,
-    );
+    try {
+      // ✅ FIREBASE AUTH
+      await FirebaseService.signInWithEmail(
+        _emailController.text.trim(),
+        _passwordController.text,
+      );
 
-    setState(() => _isLoading = false);
+      if (!mounted) return;
 
-    if (!mounted) return;
-
-    if (result['success']) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result['message']),
+        const SnackBar(
+          content: Text('✅ Login successful!'),
           backgroundColor: AppColors.success,
         ),
       );
-      context.go('/'); // Navigate to home
-    } else {
+
+      // Navigate to home (GoRouter will handle automatically)
+      context.go('/');
+    } catch (e) {
+      setState(() => _isLoading = false);
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(result['message']),
+          content: Text(e.toString()),
           backgroundColor: AppColors.error,
         ),
       );
@@ -60,24 +65,28 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _handleGuestLogin() async {
     setState(() => _isLoading = true);
 
-    final result = await AuthService.loginAsGuest();
+    try {
+      // ✅ FIREBASE ANONYMOUS AUTH
+      await FirebaseService.signInAnonymously();
 
-    setState(() => _isLoading = false);
+      if (!mounted) return;
 
-    if (!mounted) return;
-
-    if (result['success']) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result['message']),
+        const SnackBar(
+          content: Text('✅ Welcome, Guest!'),
           backgroundColor: AppColors.info,
         ),
       );
+
       context.go('/');
-    } else {
+    } catch (e) {
+      setState(() => _isLoading = false);
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(result['message']),
+          content: Text('Guest login failed: $e'),
           backgroundColor: AppColors.error,
         ),
       );
@@ -153,7 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,  // ← THÊM
+                      textInputAction: TextInputAction.next,
                       autofocus: false,
                       decoration: InputDecoration(
                         labelText: 'Email',

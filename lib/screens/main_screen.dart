@@ -1,12 +1,15 @@
+// lib/screens/main_screen.dart
 import 'package:flutter/material.dart';
 import 'package:convex_bottom_bar/convex_bottom_bar.dart';
+import 'package:firebase_auth/firebase_auth.dart'; // dùng nếu bạn chưa có FirebaseService
 import '../config/colors.dart';
-import '../services/auth_service.dart';
+
+// Screens
 import 'home/home_screen.dart';
 import 'practice/practice_screen.dart';
 import 'statistics/statistics_screen.dart';
 import 'history/history_screen.dart';
-import 'profile/profile_screen.dart';
+import 'auth/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -17,15 +20,29 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   int _selectedIndex = 0;
-  
-  // Keys để force rebuild screens
-  
-  final GlobalKey<ProfileScreenState> _profileKey = GlobalKey();
+
+  // Duy trì danh sách màn hình 1 lần (tránh rebuild mỗi frame)
+  late final List<Widget> _screens = const [
+    HomeScreen(),
+    PracticeScreen(),
+    StatisticsScreen(),
+    HistoryScreen(),
+    ProfileScreen(),
+  ];
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    // Nếu đã có FirebaseService.authStateChanges thì dùng cái đó.
+    // Nếu chưa, dùng trực tiếp FirebaseAuth:
+    FirebaseAuth.instance.authStateChanges().listen((user) {
+      if (!mounted) return;
+      setState(() {
+        // cập nhật UI theo trạng thái đăng nhập (nếu cần)
+      });
+    });
   }
 
   @override
@@ -36,38 +53,24 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Refresh khi app quay lại foreground
-      setState(() {});
+    if (state == AppLifecycleState.resumed && mounted) {
+      setState(() {}); // refresh nhẹ khi quay lại app
     }
   }
-
-  // Rebuild screens khi cần
-  void _refreshScreens() {
-    setState(() {});
-  }
-
-  List<Widget> get _screens => [
-    const HomeScreen(),
-    const PracticeScreen(),
-    const StatisticsScreen(),
-    const HistoryScreen(),
-    ProfileScreen(
-      key: _profileKey,
-      onLoginSuccess: _refreshScreens, // ← Callback để refresh
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: _selectedIndex,
+          children: _screens,
+        ),
       ),
       bottomNavigationBar: ConvexAppBar(
         style: TabStyle.reactCircle,
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.primary, // đảm bảo AppColors.primary tồn tại
         activeColor: Colors.white,
         color: Colors.white70,
         height: 60,
@@ -80,11 +83,7 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           TabItem(icon: Icons.person_rounded, title: 'Profile'),
         ],
         initialActiveIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onTap: (index) => setState(() => _selectedIndex = index),
       ),
     );
   }

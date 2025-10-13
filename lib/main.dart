@@ -1,9 +1,19 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
+
+// Theme
 import 'config/theme.dart';
+
+// Services
 import 'services/database_service.dart';
 import 'services/json_loader_service.dart';
-import 'services/auth_service.dart';  // ← THÊM DÒNG NÀY
+//import 'services/auth_service.dart'; // nếu chưa có có thể tạm comment
+
+// Screens (root + feature)
 import 'screens/main_screen.dart';
 import 'screens/listening_practice/listening_practice_screen.dart';
 import 'screens/reading_practice/reading_practice_screen.dart';
@@ -13,63 +23,59 @@ import 'screens/reading/part6_screen.dart';
 import 'screens/reading/part7_screen.dart';
 import 'screens/reading/part_timer_selection_screen.dart';
 import 'screens/listening/listening_part_timer_selection_screen.dart';
-import 'screens/listening/part1_screen.dart';
-import 'screens/listening/part2_screen.dart';
-import 'screens/listening/part3_screen.dart'; 
-import 'screens/listening/part4_screen.dart';
+import 'screens/listening/parts/part1_screen.dart';
+import 'screens/listening/parts/part2_screen.dart';
+import 'screens/listening/parts/part3_screen.dart';
+import 'screens/listening/parts/part4_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
-import 'screens/profile/edit_profile_screen.dart';
-import 'screens/profile/change_password_screen.dart';
+import 'screens/listening/parts/parts_menu_screen.dart';
+import 'screens/listening/cloze/part1_cloze_screen.dart';
+import 'screens/listening/listening_hub_screen.dart';
 
-void main() async {
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize database and load JSON data
+
+  // 1) Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // 2) SQLite mở + seed JSON lần đầu
   await _initializeApp();
+
+  // 3) AuthService (nếu dùng)
   
-  // Initialize AuthService  ← THÊM DÒNG NÀY
-  await AuthService.initialize();
-  
-  runApp(MyApp());
+
+  runApp(const MyApp());
 }
 
 Future<void> _initializeApp() async {
   try {
-    print('Initializing database...');
     await DatabaseService.database;
-    print('Database initialized successfully');
-    
+
     final isLoaded = await JsonLoaderService.isJsonDataLoaded();
-    
     if (!isLoaded) {
-      print('Loading JSON data for the first time...');
       await JsonLoaderService.loadJsonDataToDatabase();
-      print('JSON data loaded successfully');
-    } else {
-      print('JSON data already exists in database');
     }
-    
-    final tests = await DatabaseService.getAvailableTests();
-    print('Available tests: ${tests.length}');
-    for (var test in tests) {
-      print('- ${test['id']}: ${test['name']} (${test['question_count'] ?? 0} questions)');
-    }
-    
   } catch (e) {
+    // In ra log để debug nếu cần
+    // ignore: avoid_print
     print('Error initializing app: $e');
   }
 }
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
-  final GoRouter _router = GoRouter(
+  // GoRouter cho toàn app (MainScreen là trang gốc có Convex Bottom Bar)
+  static final GoRouter _router = GoRouter(
     initialLocation: '/',
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const MainScreen(),  // ← THÊM ROUTE NÀY
+        builder: (context, state) => const MainScreen(),
       ),
       GoRoute(
         path: '/login',
@@ -80,14 +86,6 @@ class MyApp extends StatelessWidget {
         builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
-        path: '/edit-profile',
-        builder: (context, state) => const EditProfileScreen(),
-      ),
-      GoRoute(
-        path: '/change-password',
-        builder: (context, state) => const ChangePasswordScreen(),
-      ),
-      GoRoute(
         path: '/listening-practice',
         builder: (context, state) => const ListeningPracticeScreen(),
       ),
@@ -96,7 +94,7 @@ class MyApp extends StatelessWidget {
         builder: (context, state) => const ReadingPracticeScreen(),
       ),
 
-      // Listening Part Timer Selection Routes
+      // Listening – chọn thời gian
       GoRoute(
         path: '/listening/part1/timer',
         name: 'listening-part1-timer',
@@ -130,7 +128,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      // Reading Timer selection routes
+      // Reading – chọn thời gian
       GoRoute(
         path: '/reading/part5/timer',
         builder: (context, state) => const PartTimerSelectionScreen(
@@ -158,8 +156,8 @@ class MyApp extends StatelessWidget {
           nextRoute: '/reading/part7',
         ),
       ),
-      
-      // Part screens
+
+      // Reading – màn thi
       GoRoute(
         path: '/reading/part5',
         builder: (context, state) => const Part5Screen(),
@@ -172,7 +170,17 @@ class MyApp extends StatelessWidget {
         path: '/reading/part7',
         builder: (context, state) => const Part7Screen(),
       ),
-      
+      GoRoute(
+        path: '/listening-hub',                 // ⬅️ alias bạn muốn
+        builder: (context, state) => const ListeningHubScreen(),
+      ),
+      GoRoute(
+        path: '/listening/part1/cloze',
+        builder: (context, state) => const Part1ClozeScreen(),
+      ),
+
+
+      // Full test hoặc test theo id
       GoRoute(
         path: '/test/:testId',
         builder: (context, state) {
@@ -180,16 +188,12 @@ class MyApp extends StatelessWidget {
           if (testId == null) {
             return Scaffold(
               appBar: AppBar(title: const Text('Error')),
-              body: const Center(
-                child: Text('Invalid test ID'),
-              ),
+              body: const Center(child: Text('Invalid test ID')),
             );
           }
-          final sessionType = state.uri.queryParameters['sessionType'] ?? 'full_test';
-          return TestScreen(
-            testId: testId,
-            sessionType: sessionType,
-          );
+          final sessionType =
+              state.uri.queryParameters['sessionType'] ?? 'full_test';
+          return TestScreen(testId: testId, sessionType: sessionType);
         },
       ),
     ],
@@ -201,7 +205,7 @@ class MyApp extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
-            Text('Page not found: ${state.uri.toString()}'),
+            Text('Page not found: ${state.uri}'),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.go('/'),
@@ -218,8 +222,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'TOEIC Practice App',
       theme: AppTheme.lightTheme,
-      routerConfig: _router,
       debugShowCheckedModeBanner: false,
+      routerConfig: _router, // 👈 có GoRouter trong context
     );
   }
 }

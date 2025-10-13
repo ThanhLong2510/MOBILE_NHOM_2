@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
-import 'part1_screen.dart';
-import 'part2_screen.dart';
+import 'parts/part1_screen.dart';
+import 'parts/part2_screen.dart';
 class ListeningPartTimerSelectionScreen extends StatefulWidget {
   final int partNumber;
   final String partName;
