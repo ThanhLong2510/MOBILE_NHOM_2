@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "480951100465",
+    "project_id": "toeic-learning-app-55b93",
+    "storage_bucket": "toeic-learning-app-55b93.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:480951100465:android:9101cf35abb8f98feee110",
+        "android_client_info": {
+          "package_name": "com.example.doan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASdsU63in5ZjTgJCyXWWmbyWQA7lXqf_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
