@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:go_router/go_router.dart';
-import 'parts/part1_screen.dart';
-import 'parts/part2_screen.dart';
+import 'listening_test_screen.dart';
+
 class ListeningPartTimerSelectionScreen extends StatefulWidget {
   final int partNumber;
   final String partName;
+  final String testId;
 
   const ListeningPartTimerSelectionScreen({
     super.key,
     required this.partNumber,
     required this.partName,
+    required this.testId,
   });
 
   @override
@@ -22,7 +23,18 @@ class _ListeningPartTimerSelectionScreenState
     extends State<ListeningPartTimerSelectionScreen> {
   int selectedTimeLimit = 0;
 
-  // Thời gian gợi ý cho từng part
+  @override
+  void initState() {
+    super.initState();
+    final timeLimits = getTimeLimits()[widget.partNumber] ?? [];
+    for (var timeLimit in timeLimits) {
+      if (timeLimit['isRecommended'] == true) {
+        selectedTimeLimit = timeLimit['minutes'] as int;
+        break;
+      }
+    }
+  }
+
   Map<int, List<Map<String, dynamic>>> getTimeLimits() {
     return {
       1: [
@@ -78,6 +90,19 @@ class _ListeningPartTimerSelectionScreenState
     }
   }
 
+  void _startPractice() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ListeningTestScreen(
+          partNumber: widget.partNumber,
+          testId: widget.testId,
+          timeLimit: selectedTimeLimit,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final timeLimits = getTimeLimits()[widget.partNumber] ?? [];
@@ -123,8 +148,8 @@ class _ListeningPartTimerSelectionScreenState
                       ...timeLimits.map((timeLimit) {
                         final minutes = timeLimit['minutes'] as int;
                         final label = timeLimit['label'] as String;
-                        final isRecommended = timeLimit['isRecommended'] ?? false;
-
+                        final isRecommended =
+                            timeLimit['isRecommended'] ?? false;
                         return _buildTimeOption(
                           minutes: minutes,
                           label: label,
@@ -152,9 +177,7 @@ class _ListeningPartTimerSelectionScreenState
                   child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                        _startPractice(); // ← Sửa: Gọi không cần parameter
-                      },
+                      onPressed: _startPractice,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: partColor,
                         foregroundColor: Colors.white,
@@ -165,7 +188,7 @@ class _ListeningPartTimerSelectionScreenState
                         elevation: 2,
                       ),
                       child: Text(
-                        'Bắt đầu luyện tập',
+                        'Bắt đầu làm bài',
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -391,36 +414,5 @@ class _ListeningPartTimerSelectionScreenState
         ),
       ),
     );
-  }
-
-  // ← Sửa: Xóa parameter context và minutes, sử dụng state
-  void _startPractice() {
-    switch (widget.partNumber) {
-      case 1:
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Part1Screen(timeLimit: selectedTimeLimit),
-          ),
-        );
-        break;
-      case 2:
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => Part2Screen(timeLimit: selectedTimeLimit),
-        ),
-      );
-      break;
-      case 3:
-      case 4:
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Part ${widget.partNumber} đang được phát triển'),
-            backgroundColor: Colors.orange,
-          ),
-        );
-        break;
-    }
   }
 }
