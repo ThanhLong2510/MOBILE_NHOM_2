@@ -1,0 +1,457 @@
+[
+  {
+    "id": "p1_q1",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3",
+    "transcript": "(A) He's hanging a picture on the wall.\n(B) He's painting the wall.\n(C) He's fixing the telephone.\n(D) He's cleaning his desk.",
+    "explanation": "Giải thích: Bức tranh mô tả một người đàn ông đang treo tranh lên tường.",
+    "questions": [
+      {
+        "id": "q1",
+        "questionText": "Select the statement that best describes what you see in the picture.",
+        "options": ["(A)", "(B)", "(C)", "(D)"],
+        "correctAnswer": "A"
+      }
+    ]
+  },
+
+  {
+    "id": "p1_q2",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q2.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p1_q3",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q3.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p1_q4",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q4.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p1_q5",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q5.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p1_q6",
+    "part": 1,
+    "testId": "p1_test_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q6.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "q3",
+    "part": 1,
+    "testId": "p1_test_2",
+    "imageUrl": "assets/images/p1_test_2_q1.jpg",
+    "audioUrl": "assets/audio/p1_test_2_q1.mp3",
+    "correctAnswer": "B"
+  },
+  {
+    "id": "q4",
+    "part": 1,
+    "testId": "p1_test_3",
+    "imageUrl": "assets/images/p1_test_3_q1.jpg",
+    "audioUrl": "assets/audio/p1_test_3_q1.mp3",
+    "correctAnswer": "D"
+  },
+  {
+    "id": "p2_q1",
+    "part": 2,
+    "testId": "p2_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q7.mp3",
+    "correctAnswer": "C",
+    "transcripts": [
+      "Where is the marketing report?",
+      "(A) The market is close by.",
+      "(B) It's on your desk.",
+      "(C) At 3:00 P.M. yesterday."
+    ]
+  },
+  {
+    "id": "p2_q2",
+    "part": 2,
+    "testId": "p2_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q8.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q3",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q9.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q4",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q10.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q5",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q11.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q6",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q12.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q7",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q13.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q8",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q14.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q9",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q15.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q10",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q16.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q11",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q17.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q12",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q18.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q13",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q19.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q14",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q20.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q15",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q21.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q16",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q22.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q17",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q23.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q18",
+    "part": 2,
+    "testId": "p2_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q24.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q19",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q25.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q20",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q26.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q21",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q27.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q22",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q28.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q23",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q29.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q24",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q30.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p2_q25",
+    "part": 2,
+    "testId": "p2_test_1",
+    
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part2/part2_q31.mp3",
+    "correctAnswer": "C"
+  },
+  {
+    "id": "p3_passage_1",
+    "part": 3,
+    "testId": "p3_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part3/part3_q32-34.mp3",
+    "transcript": "(Man) I'm having some trouble mounting this television. (Woman) What's wrong? Don't you have the right tools? (Man) No, that's not it. I'm afraid the wall isn't strong enough to support the weight. I'll need to call you back tomorrow to get the right bracket.",
+    "questions": [
+      {
+        "id": "p3q32",
+        "questionText": "What are the speakers mainly discussing?",
+        "options": [
+          "(A) A training seminar",
+          "(B) The installation of a television",
+          "(C) The date of a presentation",
+          "(D) A software upgrade"
+        ],
+        "correctAnswer": "B"
+      },
+      {
+        "id": "p3q33",
+        "questionText": "What is the problem?",
+        "options": [
+          "(A) The necessary tools are unavailable",
+          "(B) The office is closed",
+          "(C) The wall is too weak",
+          "(D) The phone number was wrong"
+        ],
+        "correctAnswer": "C"
+      },
+      {
+        "id": "p3q34",
+        "questionText": "What most likely will the man do first tomorrow?",
+        "options": [
+          "(A) Order a replacement part",
+          "(B) Consult an instruction manual",
+          "(C) Contact the woman",
+          "(D) Fill out a work order"
+        ],
+        "correctAnswer": "C"
+      }
+    ]
+  },
+  { 
+    "id": "p3_passage_2",
+    "part": 3,
+    "testId": "p3_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part3/part3_q35-37.mp3",
+    "transcript": "(Woman) Thanks for coming in today, Mr. Evans. Your resume is quite impressive. (Man) I'm glad to hear that. I've been working as an editor for over ten years now. (Woman) Yes, I see that. The position comes with a standard benefits package, and we also offer flexible hours. (Man) That's wonderful news.",
+    "questions": [
+      {
+        "id": "p3q35",
+        "questionText": "What position is the man applying for?",
+        "options": [
+          "(A) Lecturer",
+          "(B) Editor",
+          "(C) Journalist",
+          "(D) Superintendent"
+        ],
+        "correctAnswer": "B"
+      },
+      {
+        "id": "p3q36",
+        "questionText": "What makes the man qualified for the position?",
+        "options": [
+          "(A) His academic background",
+          "(B) His previous work experience",
+          "(C) His public popularity",
+          "(D) His eloquence"
+        ],
+        "correctAnswer": "B"
+      },
+      {
+        "id": "p3q37",
+        "questionText": "What extra benefit does the woman mention?",
+        "options": [
+          "(A) Health insurance",
+          "(B) Flexible hours",
+          "(C) A lot of free time",
+          "(D) Regular incentives"
+        ],
+        "correctAnswer": "B"
+      }
+    ]
+  },
+  {
+    "id": "p4_passage_1",
+    "part": 4,
+    "testId": "p4_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part4/part4_q71-73.mp3",
+    "transcript": "Placeholder transcript for questions 71-73...",
+    "questions": [
+      {
+        "id": "p4q71",
+        "questionText": "Where most likely does the speaker work?",
+        "options": [
+          "(A) At a theater.",
+          "(B) At a car dealership.",
+          "(C) At a retail store.",
+          "(D) At a library."
+        ],
+        "correctAnswer": "C"
+      },
+      {
+        "id": "p4q72",
+        "questionText": "What is the listener asked to double-check?",
+        "options": [
+          "(A) Accurate prices.",
+          "(B) Sales figures.",
+          "(C) Business hours.",
+          "(D) Name tags."
+        ],
+        "correctAnswer": "A"
+      },
+      {
+        "id": "p4q73",
+        "questionText": "When should the listener contact the speaker?",
+        "options": [
+          "(A) If an employee is late for work.",
+          "(B) If a technical problem occurs.",
+          "(C) If an item is out of stock.",
+          "(D) If a customer is dissatisfied."
+        ],
+        "correctAnswer": "B"
+      }
+    ]
+  },
+  {
+    "id": "p4_passage_2",
+    "part": 4,
+    "testId": "p4_test_1",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part4/part4_q74-76.mp3",
+    "transcript": "Placeholder transcript for questions 74-76...",
+    "questions": [
+      {
+        "id": "p4q74",
+        "questionText": "What is the announcement about?",
+        "options": [
+          "(A) An opening of a public building.",
+          "(B) A commemorative statue.",
+          "(C) A singing contest.",
+          "(D) A survey result."
+        ],
+        "correctAnswer": "A"
+      },
+      {
+        "id": "p4q75",
+        "questionText": "Who is Jim Neilson?",
+        "options": [
+          "(A) A mayor.",
+          "(B) An instructor.",
+          "(C) A musician.",
+          "(D) An architect."
+        ],
+        "correctAnswer": "D"
+      },
+      {
+        "id": "p4q76",
+        "questionText": "What are attendees asked to do?",
+        "options": [
+          "(A) Reserve seats in advance.",
+          "(B) Complete a survey.",
+          "(C) Subscribe to a newsletter.",
+          "(D) Contribute to a fundraiser."
+        ],
+        "correctAnswer": "A"
+      },
+      {
+        "id": "p3_cloze_1",
+        "part": 3,
+        "testId": "p3_cloze_1",
+        "audioUrl": "assets/audio/p3_test_1_passage_1.mp3",
+        "transcript": "We're all required to {{attend}} a workshop on {{cybersecurity}} next Friday.",
+        "questions": []
+      }
+    ]
+  }
+]
+
+
