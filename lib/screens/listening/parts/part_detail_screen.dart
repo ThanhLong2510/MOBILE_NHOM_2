@@ -1,7 +1,4 @@
-// lib/screens/listening/parts/part_detail_screen.dart
-
 import 'package:flutter/material.dart';
-// ✨ QUAN TRỌNG: Import màn hình PartTestListScreen
 import 'part_test_list_screen.dart';
 
 class PartDetailScreen extends StatelessWidget {
@@ -31,16 +28,12 @@ class PartDetailScreen extends StatelessWidget {
             Text(partDescription, style: TextStyle(fontSize: 16, color: Colors.grey[600])),
             const SizedBox(height: 30),
 
-            // --- CÁC NÚT ĐÃ ĐƯỢC SỬA ---
-
-            // 1. Luyện theo đề
             _buildModeOption(
               context,
               icon: Icons.assignment_outlined,
               title: 'Luyện theo đề',
-              subtitle: 'Làm một bài test hoàn chỉnh.',
+              subtitle: 'Làm một bài test trắc nghiệm.',
               onTap: () {
-                // Điều hướng đến màn hình chọn đề với mode='test'
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -53,16 +46,14 @@ class PartDetailScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 16),
-
-            // 2. Nghe điền từ (Chỉ cho Part 1)
-            if (partNumber == 1)
+            
+            if (partNumber == 1 || partNumber == 2)
               _buildModeOption(
                 context,
-                icon: Icons.edit,
+                icon: Icons.edit_note_rounded,
                 title: 'Nghe điền từ',
-                subtitle: 'Nghe và điền từ còn thiếu vào chỗ trống.',
+                subtitle: 'Nghe và điền từ còn thiếu.',
                 onTap: () {
-                  // Điều hướng đến màn hình chọn đề với mode='cloze'
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -74,16 +65,14 @@ class PartDetailScreen extends StatelessWidget {
                   );
                 },
               ),
-
-            // 3. Nghe chép chính tả (Chỉ cho Part 3 và 4)
+            
             if (partNumber == 3 || partNumber == 4)
               _buildModeOption(
                 context,
-                icon: Icons.hearing,
+                icon: Icons.hearing_rounded,
                 title: 'Nghe chép chính tả',
-                subtitle: 'Nghe và chép lại toàn bộ câu.',
+                subtitle: 'Nghe và gõ lại toàn bộ đoạn văn.',
                 onTap: () {
-                  // Điều hướng đến màn hình chọn đề với mode='dictation'
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -101,7 +90,6 @@ class PartDetailScreen extends StatelessWidget {
     );
   }
 
-  // Widget helper để tạo thẻ lựa chọn (giữ nguyên)
   Widget _buildModeOption(BuildContext context, { required IconData icon, required String title, required String subtitle, required VoidCallback onTap}) {
     return Card(
       elevation: 2,

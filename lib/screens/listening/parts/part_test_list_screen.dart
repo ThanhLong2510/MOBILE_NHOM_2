@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../listening_part_timer_selection_screen.dart';
+import '../listening_cloze_screen.dart';
 import '../../../config/colors.dart';
 import '../../../services/listening_repo.dart';
 
@@ -26,14 +27,9 @@ class PartTestListScreen extends StatelessWidget {
 
     String getTitle() {
       switch (selectedMode) {
-        case 'test':
-          return 'Chọn đề thi Part $partNumber';
-        case 'cloze':
-          return 'Chọn đề điền từ Part $partNumber';
-        case 'dictation':
-          return 'Chọn đề chép chính tả Part $partNumber';
-        default:
-          return 'Chọn đề Part $partNumber';
+        case 'test': return 'Chọn đề thi Part $partNumber';
+        case 'cloze': return 'Chọn đề điền từ Part $partNumber';
+        default: return 'Chọn đề Part $partNumber';
       }
     }
 
@@ -43,7 +39,7 @@ class PartTestListScreen extends StatelessWidget {
         title: Text(getTitle()),
       ),
       body: FutureBuilder<List<Map<String, String>>>(
-        future: ListeningRepo.getAvailableTests(partNumber),
+        future: ListeningRepo.getAvailableTests(partNumber, selectedMode),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -65,49 +61,45 @@ class PartTestListScreen extends StatelessWidget {
               return Card(
                 elevation: 2,
                 shadowColor: Colors.black.withOpacity(0.05),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 child: ListTile(
                   contentPadding:
                       const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   leading: CircleAvatar(
                     radius: 25,
                     backgroundColor: AppColors.primary.withOpacity(0.1),
-                    child: const Icon(Icons.article_rounded,
-                        color: AppColors.primary),
+                    child: const Icon(Icons.article_rounded, color: AppColors.primary),
                   ),
                   title: Text(
                     testName,
-                    style: GoogleFonts.inter(
-                        fontWeight: FontWeight.bold, fontSize: 16),
+                    style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
-                  trailing: const Icon(Icons.chevron_right_rounded,
-                      color: Colors.grey),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: Colors.grey),
                   onTap: () {
                     if (selectedMode == 'test') {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              ListeningPartTimerSelectionScreen(
+                          builder: (context) => ListeningPartTimerSelectionScreen(
                             partNumber: partNumber,
-                            partName:
-                                partNames[partNumber] ?? 'Part $partNumber',
+                            partName: partNames[partNumber] ?? 'Part $partNumber',
                             testId: testId,
                           ),
                         ),
                       );
                     } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Tính năng này đang được phát triển.'),
-                          backgroundColor: Colors.orange,
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ListeningClozeScreen(
+                            partNumber: partNumber,
+                            testId: testId,
+                          ),
                         ),
                       );
                     }
                   },
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               );
             },

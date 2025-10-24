@@ -15,8 +15,7 @@ class ListeningItem {
     return ListeningItem(
       id: json['id'] as String? ?? '',
       questionText: json['questionText'] as String? ?? '',
-      options:
-          json['options'] != null ? List<String>.from(json['options']) : [],
+      options: json['options'] != null ? List<String>.from(json['options']) : [],
       correctAnswer: json['correctAnswer'] as String? ?? '',
     );
   }
@@ -43,6 +42,7 @@ class ListeningPassage {
     required this.questions,
   });
 
+  // Factory cho Part 3, 4 (cấu trúc mới)
   factory ListeningPassage.fromJson(Map<String, dynamic> json) {
     var questionsList = json['questions'] as List? ?? [];
     List<ListeningItem> parsedQuestions =
@@ -55,13 +55,12 @@ class ListeningPassage {
       audioUrl: json['audioUrl'] as String? ?? '',
       imageUrl: json['imageUrl'] as String?,
       transcript: json['transcript'] as String?,
-      transcripts: json['transcripts'] != null
-          ? List<String>.from(json['transcripts'])
-          : null,
+      transcripts: json['transcripts'] != null ? List<String>.from(json['transcripts']) : null,
       questions: parsedQuestions,
     );
   }
 
+  // Factory cho Part 1, 2 (cấu trúc cũ)
   factory ListeningPassage.fromSingleItemJson(Map<String, dynamic> json) {
     int part = json['part'] as int? ?? 0;
     List<String> options;
@@ -78,9 +77,7 @@ class ListeningPassage {
       audioUrl: json['audioUrl'] as String? ?? '',
       imageUrl: json['imageUrl'] as String?,
       transcript: json['transcript'] as String?,
-      transcripts: json['transcripts'] != null
-          ? List<String>.from(json['transcripts'])
-          : null,
+      transcripts: json['transcripts'] != null ? List<String>.from(json['transcripts']) : null,
       questions: [
         ListeningItem(
           id: json['id'] as String? ?? '',

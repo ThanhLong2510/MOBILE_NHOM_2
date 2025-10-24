@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -10,23 +9,26 @@ import 'services/json_loader_service.dart';
 import 'screens/main_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
+import 'screens/auth/forgot_password_screen.dart';
+import 'screens/auth/change_password_screen.dart';
+import 'screens/auth/edit_profile_screen.dart';
 import 'screens/practice/practice_screen.dart';
 import 'screens/reading_practice/reading_practice_screen.dart';
-import 'screens/reading/part5_screen.dart';
-import 'screens/reading/part6_screen.dart';
-import 'screens/reading/part7_screen.dart';
+import 'screens/reading/test_selection_screen.dart';
 import 'screens/reading/part_timer_selection_screen.dart';
+import 'screens/reading/reading_test_screen.dart';
+import 'screens/roadmap/roadmap_selection_screen.dart';
+import 'screens/roadmap/roadmap_detail_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
   await _initializeApp();
-
+  
   runApp(const MyApp());
 }
 
@@ -48,73 +50,105 @@ class MyApp extends StatelessWidget {
 
   static final GoRouter _router = GoRouter(
     initialLocation: '/',
+    debugLogDiagnostics: true,
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const MainScreen()),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
-          path: '/register', builder: (context, state) => const RegisterScreen()),
-      GoRoute(
-          path: '/practice', builder: (context, state) => const PracticeScreen()),
-      GoRoute(
-          path: '/reading-practice',
-          builder: (context, state) => const ReadingPracticeScreen()),
-      GoRoute(
-        path: '/reading/part5/timer',
-        builder: (context, state) => const PartTimerSelectionScreen(
-          partNumber: 5,
-          partTitle: 'Part 5: Incomplete Sentences',
-          partColor: Color(0xFF4CAF50),
-          nextRoute: '/reading/part5',
-        ),
+        path: '/',
+        builder: (context, state) => const MainScreen(),
       ),
       GoRoute(
-        path: '/reading/part6/timer',
-        builder: (context, state) => const PartTimerSelectionScreen(
-          partNumber: 6,
-          partTitle: 'Part 6: Text Completion',
-          partColor: Color(0xFF2196F3),
-          nextRoute: '/reading/part6',
-        ),
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
-        path: '/reading/part7/timer',
-        builder: (context, state) => const PartTimerSelectionScreen(
-          partNumber: 7,
-          partTitle: 'Part 7: Reading Comprehension',
-          partColor: Color(0xFF9C27B0),
-          nextRoute: '/reading/part7',
-        ),
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
-          path: '/reading/part5',
-          builder: (context, state) => const Part5Screen()),
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
       GoRoute(
-          path: '/reading/part6',
-          builder: (context, state) => const Part6Screen()),
+        path: '/change-password',
+        builder: (context, state) => const ChangePasswordScreen(),
+      ),
       GoRoute(
-          path: '/reading/part7',
-          builder: (context, state) => const Part7Screen()),
-      
-      
+        path: '/edit-profile',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/practice',
+        builder: (context, state) => const PracticeScreen(),
+      ),
+      GoRoute(
+        path: '/reading',
+        builder: (context, state) => const ReadingPracticeScreen(),
+      ),
+      // FLAT STRUCTURE - không dùng nested routes
+      GoRoute(
+        path: '/reading/part/:partNumber',
+        builder: (context, state) {
+          final part = int.parse(state.pathParameters['partNumber']!);
+          print('DEBUG: GoRouter building TestSelectionScreen for part $part');
+          return TestSelectionScreen(part: part);
+        },
+      ),
+      GoRoute(
+        path: '/reading/part/:partNumber/timer',
+        builder: (context, state) {
+          final part = int.parse(state.pathParameters['partNumber']!);
+          final testId = state.uri.queryParameters['testId'] ?? '';
+          print('DEBUG: GoRouter building PartTimerSelectionScreen - part: $part, testId: $testId');
+          return PartTimerSelectionScreen(part: part, testId: testId);
+        },
+      ),
+      GoRoute(
+        path: '/reading/part/:partNumber/test',
+        builder: (context, state) {
+          final part = int.parse(state.pathParameters['partNumber']!);
+          final testId = state.uri.queryParameters['testId'] ?? '';
+          final timeLimit = int.parse(state.uri.queryParameters['timeLimit'] ?? '15');
+          print('DEBUG: GoRouter building ReadingTestScreen - part: $part, testId: $testId, time: $timeLimit');
+          return ReadingTestScreen(
+            part: part,
+            testId: testId,
+            timeLimit: timeLimit,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/roadmap',
+        builder: (context, state) => const RoadmapSelectionScreen(),
+      ),
+      GoRoute(
+        path: '/roadmap/:roadmapId',
+        builder: (context, state) {
+          final roadmapId = state.pathParameters['roadmapId']!;
+          return RoadmapDetailScreen(roadmapId: roadmapId);
+        },
+      ),
     ],
-    errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(title: const Text('Lỗi')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 64, color: Colors.red),
-            const SizedBox(height: 16),
-            Text('Không tìm thấy trang: ${state.uri}'),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Về trang chủ'),
-            ),
-          ],
+    errorBuilder: (context, state) {
+      print('DEBUG: GoRouter caught unknown route: ${state.uri}');
+      return Scaffold(
+        appBar: AppBar(title: const Text('Lỗi')),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              Text('Không tìm thấy trang: ${state.uri}'),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => context.go('/'),
+                child: const Text('Về trang chủ'),
+              ),
+            ],
+          ),
         ),
-      ),
-    ),
+      );
+    },
   );
 
   @override

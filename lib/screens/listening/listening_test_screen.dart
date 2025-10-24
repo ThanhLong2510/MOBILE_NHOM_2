@@ -1,8 +1,8 @@
 import 'dart:async';
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_audio/just_audio.dart';
-
 import '../../config/colors.dart';
 import '../../models/listening_passage.dart';
 import '../../services/listening_repo.dart';
@@ -84,26 +84,26 @@ class TestInterface extends StatefulWidget {
 
 class _TestInterfaceState extends State<TestInterface> {
   int _currentPassageIndex = 0;
-  final _audioPlayer = AudioPlayer();
+  late final AudioPlayer _audioPlayer;
   late final Map<String, int> _userAnswers;
   late final List<bool> _flags;
   Timer? _timer;
   late int _remainingSeconds;
   double _playbackSpeed = 1.0;
-  bool _isAudioLoading = false;
 
   @override
   void initState() {
     super.initState();
     _userAnswers = {};
     _flags = List<bool>.filled(widget.passages.length, false);
+    _audioPlayer = AudioPlayer();
     _loadAudioForCurrentPassage();
     if (widget.timeLimitInMinutes > 0) {
       _remainingSeconds = widget.timeLimitInMinutes * 60;
       startTimer();
     }
   }
-
+  
   void startTimer() {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_remainingSeconds > 0) {
@@ -123,23 +123,36 @@ class _TestInterfaceState extends State<TestInterface> {
   }
 
   Future<void> _loadAudioForCurrentPassage() async {
-    if (!mounted) return;
-    setState(() => _isAudioLoading = true);
     final audioUrl = widget.passages[_currentPassageIndex].audioUrl;
     try {
       await _audioPlayer.stop();
       if (audioUrl.isNotEmpty) {
+        AudioSource source;
         if (audioUrl.startsWith('http')) {
-          await _audioPlayer.setUrl(audioUrl);
+          source = LockCachingAudioSource(
+            Uri.parse(audioUrl),
+            tag: MediaItem(
+              id: widget.passages[_currentPassageIndex].id,
+              title:
+                  'Part ${widget.partNumber} - Passage ${_currentPassageIndex + 1}',
+            ),
+          );
         } else {
-          await _audioPlayer.setAsset(audioUrl);
+          source = AudioSource.asset(
+            audioUrl,
+            tag: MediaItem(
+              id: widget.passages[_currentPassageIndex].id,
+              title:
+                  'Part ${widget.partNumber} - Passage ${_currentPassageIndex + 1}',
+            ),
+          );
         }
+        await _audioPlayer.setAudioSource(source,
+            preload: true, initialPosition: Duration.zero);
         await _audioPlayer.setSpeed(_playbackSpeed);
       }
     } catch (e) {
       print("Lỗi tải audio: $e");
-    } finally {
-      if (mounted) setState(() => _isAudioLoading = false);
     }
   }
 
@@ -176,7 +189,7 @@ class _TestInterfaceState extends State<TestInterface> {
       ),
     );
   }
-  
+
   String _formatDuration(Duration d) {
     d ??= Duration.zero;
     return d.toString().split('.').first.padLeft(8, "0").substring(3);
@@ -185,7 +198,7 @@ class _TestInterfaceState extends State<TestInterface> {
   @override
   Widget build(BuildContext context) {
     bool isSingleQuestionPart = widget.partNumber == 1 || widget.partNumber == 2;
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Làm bài thi Part ${widget.partNumber}'),
@@ -202,17 +215,20 @@ class _TestInterfaceState extends State<TestInterface> {
           if (isSingleQuestionPart) _buildQuestionNavigator(),
           if (widget.timeLimitInMinutes > 0 && !isSingleQuestionPart)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.timer_outlined, color: AppColors.primary, size: 20),
+                    const Icon(Icons.timer_outlined,
+                        color: AppColors.primary, size: 20),
                     const SizedBox(width: 8),
                     Text(
                       _formatDuration(Duration(seconds: _remainingSeconds)),
-                      style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.inter(
+                          fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -228,7 +244,6 @@ class _TestInterfaceState extends State<TestInterface> {
       ),
     );
   }
-
 
   void _showSubmitDialog() {
     showDialog(
@@ -254,6 +269,7 @@ class _TestInterfaceState extends State<TestInterface> {
 
   Widget _buildPart1And2UI() {
     final currentPassage = widget.passages[_currentPassageIndex];
+    if (currentPassage.questions.isEmpty) return const Center(child: Text("Lỗi: Không có câu hỏi cho đoạn này."));
     final currentQuestion = currentPassage.questions.first;
     final selectedAnswerIndex = _userAnswers[currentQuestion.id];
     final answerChoiceCount = (widget.partNumber == 2) ? 3 : 4;
@@ -312,6 +328,7 @@ class _TestInterfaceState extends State<TestInterface> {
 
   Widget _buildPart3And4UI() {
     final currentPassage = widget.passages[_currentPassageIndex];
+    if (currentPassage.questions.isEmpty) return const Center(child: Text("Lỗi: Không có câu hỏi cho đoạn này."));
     final firstQ = currentPassage.questions.first.id.split('q').last;
     final lastQ = currentPassage.questions.last.id.split('q').last;
 
@@ -349,13 +366,14 @@ class _TestInterfaceState extends State<TestInterface> {
           children: List.generate(widget.passages.length, (index) {
             Color color = Colors.white;
             Color textColor = Colors.black87;
+            
+            final passage = widget.passages[index];
+            if (passage.questions.isEmpty) return const SizedBox.shrink();
 
             if (_flags[index]) {
               color = Colors.amber.shade600;
               textColor = Colors.white;
-            } else if (widget.passages[index].questions.first.id != null &&
-                _userAnswers[widget.passages[index].questions.first.id] !=
-                    null) {
+            } else if (_userAnswers[passage.questions.first.id] != null) {
               color = Colors.green.shade600;
               textColor = Colors.white;
             }
@@ -393,7 +411,7 @@ class _TestInterfaceState extends State<TestInterface> {
     );
   }
 
- Widget _buildAudioControls() {
+  Widget _buildAudioControls() {
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       elevation: 2,
@@ -407,26 +425,26 @@ class _TestInterfaceState extends State<TestInterface> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 IconButton(
-                  icon: Icon(_flags[_currentPassageIndex] ? Icons.flag : Icons.flag_outlined),
-                  color: _flags[_currentPassageIndex] ? Colors.amber.shade700 : Colors.grey,
+                  icon: Icon(
+                      _flags[_currentPassageIndex] ? Icons.flag : Icons.flag_outlined),
+                  color: _flags[_currentPassageIndex]
+                      ? Colors.amber.shade700
+                      : Colors.grey,
                   onPressed: _toggleFlag,
                   tooltip: 'Đánh dấu',
                 ),
-                
-                // NÚT PLAY/PAUSE/LOADING ĐÃ ĐƯỢC TỐI ƯU
                 StreamBuilder<PlayerState>(
                   stream: _audioPlayer.playerStateStream,
                   builder: (context, snapshot) {
                     final playerState = snapshot.data;
                     final processingState = playerState?.processingState;
                     final playing = playerState?.playing;
-
                     if (processingState == ProcessingState.loading ||
                         processingState == ProcessingState.buffering) {
                       return Container(
                         margin: const EdgeInsets.all(8.0),
-                        width: 40.0,
-                        height: 40.0,
+                        width: 24.0,
+                        height: 24.0,
                         child: const CircularProgressIndicator(),
                       );
                     } else if (playing != true) {
@@ -453,23 +471,24 @@ class _TestInterfaceState extends State<TestInterface> {
                     }
                   },
                 ),
-
                 PopupMenuButton<double>(
                   onSelected: (speed) {
                     setState(() => _playbackSpeed = speed);
                     _audioPlayer.setSpeed(speed);
                   },
                   itemBuilder: (context) => [0.5, 1.0, 1.25, 1.5]
-                      .map((speed) =>
-                          PopupMenuItem(value: speed, child: Text('${speed}x')))
+                      .map((speed) => PopupMenuItem(
+                          value: speed, child: Text('${speed}x')))
                       .toList(),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey.shade300),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text('${_playbackSpeed}x', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text('${_playbackSpeed}x',
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],
@@ -571,9 +590,8 @@ class _TestInterfaceState extends State<TestInterface> {
               child: Text(text,
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: isSelected
-                          ? Colors.white
-                          : AppColors.textPrimary)),
+                      color:
+                          isSelected ? Colors.white : AppColors.textPrimary)),
             ),
           ]),
         ),

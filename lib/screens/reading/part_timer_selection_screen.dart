@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
+
 class PartTimerSelectionScreen extends StatefulWidget {
-  final int partNumber;
-  final String partTitle;
-  final Color partColor;
-  final String nextRoute;
+  final int part;
+  final String testId;
 
   const PartTimerSelectionScreen({
     super.key,
-    required this.partNumber,
-    required this.partTitle,
-    required this.partColor,
-    required this.nextRoute,
+    required this.part,
+    required this.testId,
   });
 
   @override
@@ -20,241 +16,140 @@ class PartTimerSelectionScreen extends StatefulWidget {
 }
 
 class _PartTimerSelectionScreenState extends State<PartTimerSelectionScreen> {
-  int? selectedMinutes;
+  int selectedMinutes = 15;
+
+  void _startPractice() {
+    print('DEBUG: Starting test - Part: ${widget.part}, Test: ${widget.testId}, Time: $selectedMinutes');
+    print('DEBUG: Navigating to /reading/part/${widget.part}/test?testId=${widget.testId}&timeLimit=$selectedMinutes');
+    // SỬ DỤNG context.go() THAY VÌ Navigator.push()
+    context.go('/reading/part/${widget.part}/test?testId=${widget.testId}&timeLimit=$selectedMinutes');
+  }
 
   @override
   Widget build(BuildContext context) {
-    final timeOptions = [
-      {'label': '5 phút', 'minutes': 5, 'icon': Icons.speed},
-      {'label': '10 phút', 'minutes': 10, 'icon': Icons.timer},
-      {'label': '15 phút', 'minutes': 15, 'icon': Icons.timer_outlined},
-      {'label': '30 phút', 'minutes': 30, 'icon': Icons.watch_later},
-      {'label': '1 giờ', 'minutes': 60, 'icon': Icons.hourglass_bottom},
-      {'label': 'Không giới hạn', 'minutes': 0, 'icon': Icons.all_inclusive},
-    ];
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.partTitle),
-        backgroundColor: widget.partColor,
-        foregroundColor: Colors.white,
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              widget.partColor.withOpacity(0.1),
-              Colors.white,
-            ],
-          ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go('/reading/part/${widget.part}'), // Quay lại màn hình chọn đề
         ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Card(
-                        elevation: 2,
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(Icons.timer, color: widget.partColor, size: 32),
-                                  const SizedBox(width: 12),
-                                  Text(
-                                    'Chọn thời gian làm bài',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                      color: widget.partColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                'Chọn thời gian phù hợp với mục tiêu luyện tập của bạn',
-                                style: GoogleFonts.inter(
-                                  fontSize: 14,
-                                  color: Colors.grey[600],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+        title: Text('Chọn thời gian cho Part ${widget.part}'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Card(
+              elevation: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Thông tin bài thi',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(height: 24),
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: timeOptions.length,
-                          itemBuilder: (context, index) {
-                            final option = timeOptions[index];
-                            final minutes = option['minutes'] as int;
-                            final isSelected = selectedMinutes == minutes;
-                            
-                            return _buildTimeOption(
-                              option['label'] as String,
-                              minutes,
-                              option['icon'] as IconData,
-                              isSelected,
-                            );
-                          },
+                    ),
+                    const Divider(),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Icon(Icons.book, size: 20, color: Colors.blue),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Part: ${widget.part}',
+                          style: const TextStyle(fontSize: 16),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // Button bắt đầu
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 4,
-                      offset: const Offset(0, -2),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Icon(Icons.quiz, size: 20, color: Colors.green),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Đề thi: ${widget.testId}',
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                child: SafeArea(
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: selectedMinutes != null
-                          ? () {
-                              context.go('${widget.nextRoute}?timeLimit=$selectedMinutes');
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: widget.partColor,
-                        foregroundColor: Colors.white,
-                        disabledBackgroundColor: Colors.grey[300],
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            selectedMinutes != null ? Icons.play_arrow : Icons.timer,
-                            size: 24,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            selectedMinutes != null ? 'Bắt đầu làm bài' : 'Chọn thời gian',
-                            style: GoogleFonts.inter(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Card(
+              elevation: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Chọn thời gian làm bài',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                  ),
+                    const Divider(),
+                    const SizedBox(height: 8),
+                    _buildTimeOption(10, '10 phút', Icons.flash_on),
+                    _buildTimeOption(15, '15 phút (Khuyến nghị)', Icons.star),
+                    _buildTimeOption(20, '20 phút', Icons.schedule),
+                    _buildTimeOption(30, '30 phút', Icons.timer),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+            const Spacer(),
+            ElevatedButton.icon(
+              onPressed: _startPractice,
+              icon: const Icon(Icons.play_arrow, size: 24),
+              label: const Text('Bắt đầu làm bài'),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                textStyle: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildTimeOption(String label, int minutes, IconData icon, bool isSelected) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Card(
-        elevation: isSelected ? 6 : 3,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: isSelected ? widget.partColor : Colors.transparent,
-            width: 2,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: () {
-            setState(() {
-              selectedMinutes = minutes;
-            });
-          },
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: isSelected ? widget.partColor.withOpacity(0.1) : null,
+  Widget _buildTimeOption(int minutes, String label, IconData icon) {
+    final isSelected = selectedMinutes == minutes;
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      color: isSelected ? Colors.blue.withOpacity(0.1) : null,
+      child: RadioListTile<int>(
+        title: Row(
+          children: [
+            Icon(icon, size: 20, color: isSelected ? Colors.blue : Colors.grey),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              ),
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: isSelected ? widget.partColor : Colors.grey[100],
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 24,
-                    color: isSelected ? Colors.white : Colors.grey[600],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: GoogleFonts.inter(
-                          fontSize: 18,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                          color: isSelected ? widget.partColor : Colors.grey[800],
-                        ),
-                      ),
-                      if (minutes > 0) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          minutes >= 60 ? '${minutes ~/ 60} giờ' : '${minutes} phút',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: isSelected ? widget.partColor : Colors.grey[600],
-                          ),
-                        ),
-                      ] else ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          'Làm bài không giới hạn thời gian',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: isSelected ? widget.partColor : Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (isSelected) ...[
-                  Icon(Icons.check_circle, color: widget.partColor, size: 24),
-                ],
-              ],
-            ),
-          ),
+          ],
         ),
+        value: minutes,
+        groupValue: selectedMinutes,
+        activeColor: Colors.blue,
+        onChanged: (value) {
+          setState(() {
+            selectedMinutes = value!;
+          });
+        },
       ),
     );
   }

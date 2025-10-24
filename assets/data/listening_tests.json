@@ -6,7 +6,6 @@
     "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png",
     "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3",
     "transcript": "(A) He's hanging a picture on the wall.\n(B) He's painting the wall.\n(C) He's fixing the telephone.\n(D) He's cleaning his desk.",
-    "explanation": "Giải thích: Bức tranh mô tả một người đàn ông đang treo tranh lên tường.",
     "questions": [
       {
         "id": "q1",
@@ -16,7 +15,6 @@
       }
     ]
   },
-
   {
     "id": "p1_q2",
     "part": 1,
@@ -441,17 +439,39 @@
           "(D) Contribute to a fundraiser."
         ],
         "correctAnswer": "A"
-      },
-      {
-        "id": "p3_cloze_1",
-        "part": 3,
-        "testId": "p3_cloze_1",
-        "audioUrl": "assets/audio/p3_test_1_passage_1.mp3",
-        "transcript": "We're all required to {{attend}} a workshop on {{cybersecurity}} next Friday.",
-        "questions": []
       }
     ]
-  }
+  },
+  {
+    "id": "p1_cloze_passage_1",
+    "part": 1,
+    "testId": "p1_cloze_1",
+    "imageUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.png",
+    "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part1/part1_q1.mp3",
+    "transcripts": [
+    "(A) The woman {{is talking}} on the phone",
+    "((B) The woman {{is using}} her cell phone.",
+    "(C)The woman {{is typing}} on the laptop.",
+    "(D) The woman {{is writing}} in her notebook."
+  ],
+  "questions": []
+  },
+  {
+  "id": "p3_dictation_passage_1",
+  "part": 3,
+  "testId": "p3_dictation_1",
+  "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part3/part3_q32-34.mp3",
+  "transcript": "M: Hello, I'm Steven from Home Appliance Mart. I'm here to {{install}} the UHD {{television}} that you ordered last week.\nW: Yes, come right this way. We {{would like to}} mount the television on this wall. We plan to use it for {{presentations}} and training {{seminars}}.\nM: Oh, no. It looks like I forgot the {{tools}} that I need to screw the television to the wall mount. I'm sorry. I'll have to come back tomorrow morning.\nW: Oh, that's all right. However, please call me before you come tomorrow to make sure that someone is in the office to meet you.",
+  "questions": []
+}, 
+{
+  "id": "p4_dictation_passage_1",
+  "part": 4,
+  "testId": "p4_dictation_1",
+  "audioUrl": "https://haihihihihu.github.io/toeic-audio/audio/part4/part4_q71-73.mp3",
+  "transcript": "(71) Amy, it is your {{responsibility}} to check that the store is clean and well-stocked for {{customers}} before we open for the day. (72) Most importantly, I would like you to make sure that the proper price tags are displayed in front of their corresponding products. Customers get really confused and upset when the price of a product is displayed incorrectly. (73) In the case that a customer ever does get displeased, please let me know right away so I can come and deal with the problem in person.",
+  "questions": []
+}
 ]
 
 

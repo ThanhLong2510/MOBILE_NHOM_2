@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../../config/colors.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,238 +9,277 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        title: Text(
-          'TOEIC Learning',
-          style: GoogleFonts.inter(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_outlined, color: Colors.white),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _MotivationBanner(
-            title: 'Xin chào',
-            message: 'Tiếp tục hành trình 700+ TOEIC nhé!',
-          ),
-          const SizedBox(height: 16),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Hello! 👋',
+                          style: GoogleFonts.inter(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          user?.displayName ?? 'Guest',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    GestureDetector(
+                      onTap: () => context.push('/profile'),
+                      child: CircleAvatar(
+                        radius: 25,
+                        backgroundColor: AppColors.primary,
+                        child: Icon(
+                          Icons.person,
+                          color: Colors.white,
+                          size: 30,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
 
-          _ContinueBox(
-            text: 'Đang dở: Listening – Part 2 (câu 7/25)',
-            onResume: () {
-              // TODO: điều hướng thẳng tới bài đang dở (đọc từ storage)
-              // context.push('/listening/part2/practice?resume=true');
-            },
-          ),
-          const SizedBox(height: 16),
+                const SizedBox(height: 32),
 
-          _DailyGoalCard(
-            done: 12, // TODO: đọc từ storage
-            target: 30,
-            onEditGoal: () {
-              // TODO: mở dialog thay đổi mục tiêu
-            },
-          ),
-          const SizedBox(height: 16),
+                // Roadmap Section
+                _buildSectionTitle('Lộ trình học TOEIC'),
+                const SizedBox(height: 16),
+                _buildRoadmapCard(
+                  context,
+                  title: 'Roadmap TOEIC',
+                  description: 'Các ngữ pháp cơ bản + xuất hiện trong TOEIC',
+                  icon: Icons.map_outlined,
+                  color: Colors.blue,
+                  onTap: () => context.push('/roadmap'), // ✅ Link đến roadmap
+                ),
 
-          Text('Kế hoạch học nhanh', style: GoogleFonts.inter(
-            fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-          const SizedBox(height: 8),
-          _StudyPlanGrid(items: const [
-            ('Mini Test 10p', Icons.timer_outlined),
-            ('Shadowing', Icons.record_voice_over_outlined),
-            ('Từ vựng 10 từ', Icons.text_fields_outlined),
-            ('Nghe 1 đoạn', Icons.headphones_outlined),
-          ]),
-          const SizedBox(height: 16),
+                const SizedBox(height: 32),
 
-          Text('Từ vựng hôm nay', style: GoogleFonts.inter(
-            fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-          const SizedBox(height: 8),
-          _VocabToday(words: const [
-            ('implement', 'thi hành'),
-            ('allocate', 'phân bổ'),
-            ('tentative', 'tạm thời'),
-            ('supervisor', 'giám sát viên'),
-          ]),
+                // Grammar Lesson
+                _buildSectionTitle('Ngữ pháp'),
+                const SizedBox(height: 16),
+                _buildFeatureCard(
+                  context,
+                  title: 'Bài luyện tập ngữ pháp',
+                  description: 'Mỗi bài ngữ pháp sẽ có 1 bài luyện tập về ngữ pháp đó',
+                  icon: Icons.book_outlined,
+                  color: Colors.green,
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Coming soon!')),
+                    );
+                  },
+                ),
 
-          const SizedBox(height: 24),
-          _TipCard(text: 'Mẹo Part 2: Ưu tiên nghe WH-word đầu câu để đoán loại câu trả lời.'),
-        ],
-      ),
-    );
-  }
-}
+                const SizedBox(height: 32),
 
-class _MotivationBanner extends StatelessWidget {
-  final String title, message;
-  const _MotivationBanner({required this.title, required this.message});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: AppColors.primaryGradient,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: GoogleFonts.inter(
-            fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white)),
-          const SizedBox(height: 6),
-          Text(message, style: GoogleFonts.inter(
-            fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white)),
-        ],
-      ),
-    );
-  }
-}
+                // Vocabulary Section
+                _buildSectionTitle('Từ vựng'),
+                const SizedBox(height: 16),
+                _buildFeatureCard(
+                  context,
+                  title: 'Từ vựng theo chủ đề',
+                  description: 'Các màn hình về các chủ đề thường ra trong TOEIC',
+                  icon: Icons.library_books_outlined,
+                  color: Colors.orange,
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Coming soon!')),
+                    );
+                  },
+                ),
 
-class _ContinueBox extends StatelessWidget {
-  final String text;
-  final VoidCallback onResume;
-  const _ContinueBox({required this.text, required this.onResume});
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: AppColors.primary.withOpacity(.1),
-          child: Icon(Icons.play_circle_outline, color: AppColors.primary),
-        ),
-        title: Text(text, style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
-        trailing: FilledButton(onPressed: onResume, child: const Text('Tiếp tục')),
-      ),
-    );
-  }
-}
+                const SizedBox(height: 32),
 
-class _DailyGoalCard extends StatelessWidget {
-  final int done, target;
-  final VoidCallback onEditGoal;
-  const _DailyGoalCard({required this.done, required this.target, required this.onEditGoal});
-  @override
-  Widget build(BuildContext context) {
-    final v = (target == 0) ? 0.0 : (done / target).clamp(0, 1).toDouble();
-    return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(Icons.flag_outlined, color: AppColors.primary),
-            const SizedBox(width: 8),
-            Text('Mục tiêu hôm nay: $target câu', style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
-            const Spacer(),
-            TextButton(onPressed: onEditGoal, child: const Text('Chỉnh')),
-          ]),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(value: v),
-          const SizedBox(height: 4),
-          Text('$done/$target đã hoàn thành', style: GoogleFonts.inter()),
-        ]),
-      ),
-    );
-  }
-}
+                // Screens Section
+                _buildSectionTitle('Màn hình các từ vựng'),
+                const SizedBox(height: 16),
+                _buildFeatureCard(
+                  context,
+                  title: 'Danh sách từ vựng',
+                  description: 'Xem và ôn tập các từ vựng đã học',
+                  icon: Icons.list_alt_outlined,
+                  color: Colors.purple,
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Coming soon!')),
+                    );
+                  },
+                ),
 
-class _StudyPlanGrid extends StatelessWidget {
-  final List<(String, IconData)> items;
-  const _StudyPlanGrid({required this.items});
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 2.6),
-      itemCount: items.length,
-      itemBuilder: (_, i) {
-        final (title, icon) = items[i];
-        return InkWell(
-          onTap: () {},
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceVariant,
-              borderRadius: BorderRadius.circular(12),
+                const SizedBox(height: 20),
+              ],
             ),
-            padding: const EdgeInsets.all(12),
-            child: Row(children: [
-              Icon(icon, color: AppColors.textPrimary),
-              const SizedBox(width: 8),
-              Expanded(child: Text(title, maxLines: 2, style: GoogleFonts.inter(fontWeight: FontWeight.w600))),
-            ]),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
-}
 
-class _VocabToday extends StatelessWidget {
-  final List<(String, String)> words;
-  const _VocabToday({required this.words});
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        children: words.map((w) {
-          final (en, vi) = w;
-          return ListTile(
-            dense: true,
-            leading: const Icon(Icons.circle, size: 8),
-            title: Text(en, style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
-            subtitle: Text(vi),
-            trailing: IconButton(
-              icon: const Icon(Icons.volume_up_outlined),
-              onPressed: () {/* phát audio từ vựng nếu có */},
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: GoogleFonts.inter(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: AppColors.textPrimary,
+      ),
+    );
+  }
+
+  Widget _buildRoadmapCard(
+    BuildContext context, {
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [color, color.withOpacity(0.7)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.3),
+              blurRadius: 15,
+              offset: const Offset(0, 5),
             ),
-          );
-        }).toList(),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Icon(icon, color: Colors.white, size: 40),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: GoogleFonts.inter(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    description,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: Colors.white.withOpacity(0.9),
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward_ios, color: Colors.white, size: 20),
+          ],
+        ),
       ),
     );
   }
-}
 
-class _TipCard extends StatelessWidget {
-  final String text;
-  const _TipCard({required this.text});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Theme.of(context).colorScheme.tertiaryContainer,
+  Widget _buildFeatureCard(
+    BuildContext context, {
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withOpacity(0.3), width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: color, size: 32),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: GoogleFonts.inter(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    description,
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: color, size: 24),
+          ],
+        ),
       ),
-      child: Row(children: [
-        const Icon(Icons.lightbulb_outline),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: GoogleFonts.inter())),
-      ]),
     );
   }
 }

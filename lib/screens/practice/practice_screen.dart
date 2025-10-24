@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:toeic_practice_app/screens/listening/parts/part_detail_screen.dart';
 import '../../config/colors.dart';
 import 'package:go_router/go_router.dart';
+import '../reading/test_selection_screen.dart';
 // ✨ SỬA: Chuyển thành StatelessWidget vì không cần quản lý trạng thái tab nữa
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key});
@@ -55,7 +56,6 @@ class PracticeScreen extends StatelessWidget {
         'subtitle': '30 câu hỏi - Hoàn thành câu.',
         'icon': Icons.short_text_rounded,
         'color': const Color(0xFF4CAF50),
-        'route': '/reading/part5/timer'
       },
       {
         'part': 6,
@@ -63,7 +63,6 @@ class PracticeScreen extends StatelessWidget {
         'subtitle': '16 câu hỏi - Hoàn thành đoạn văn.',
         'icon': Icons.description_rounded,
         'color': const Color(0xFF2196F3),
-        'route': '/reading/part6/timer'
       },
       {
         'part': 7,
@@ -71,7 +70,6 @@ class PracticeScreen extends StatelessWidget {
         'subtitle': '54 câu hỏi - Đọc hiểu.',
         'icon': Icons.menu_book_rounded,
         'color': const Color(0xFF9C27B0),
-        'route': '/reading/part7/timer'
       },
     ];
 
@@ -150,8 +148,13 @@ class PracticeScreen extends StatelessWidget {
                     icon: part['icon'] as IconData,
                     color: part['color'] as Color,
                     onTap: () {
-                       // Giữ nguyên điều hướng cũ cho phần Reading
-                       GoRouter.of(context).push(part['route'] as String);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              TestSelectionScreen(part: part['part'] as int),
+                        ),
+                      );
                     },
                   );
                 },
