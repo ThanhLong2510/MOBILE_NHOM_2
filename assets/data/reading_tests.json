@@ -1,0 +1,63 @@
+[
+  
+  {
+    "id": "p5_passage_1", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q1", "questionText": "The manager was impressed with the employee's ------- to detail.", "options": ["(A) attention", "(B) attend", "(C) attendant", "(D) attentive"], "correctAnswerIndex": 0, "explanation": "Sau sở hữu cách 'employee's' và trước giới từ 'to', chúng ta cần một danh từ. 'attention' (sự chú ý) là danh từ phù hợp. 'attention to detail' là một cụm từ cố định."}
+    ]
+  },
+  
+ 
+  {
+    "id": "p5_passage_2", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q2", "questionText": "The new marketing campaign was ------- successful than the previous one.", "options": ["(A) far", "(B) very", "(C) much", "(D) more"], "correctAnswerIndex": 3, "explanation": "Cấu trúc so sánh hơn với tính từ dài 'successful' là 'more successful'. 'Much' hoặc 'far' có thể đứng trước để nhấn mạnh, nhưng 'more' là bắt buộc."}
+    ]
+  },
+  {
+    "id": "p5_passage_3", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q3", "questionText": "All employees are required to wear their identification badges ------- all times.", "options": ["(A) at", "(B) on", "(C) in", "(D) for"], "correctAnswerIndex": 0, "explanation": "Cụm từ cố định 'at all times' có nghĩa là 'luôn luôn'."}
+    ]
+  },
+  {
+    "id": "p5_passage_4", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q4", "questionText": "The client requested a meeting to discuss the project -------.", "options": ["(A) farther", "(B) further", "(C) furthest", "(D) far"], "correctAnswerIndex": 1, "explanation": "'Further' được dùng với nghĩa 'thêm, sâu hơn' khi nói về các vấn đề trừu tượng. 'Farther' dùng cho khoảng cách vật lý."}
+    ]
+  },
+  {
+    "id": "p5_passage_5", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q5", "questionText": "------- he was tired, he continued to work to meet the deadline.", "options": ["(A) Because", "(B) Although", "(C) Despite", "(D) In spite of"], "correctAnswerIndex": 1, "explanation": "'Although' (Mặc dù) được dùng để nối hai mệnh đề có ý nghĩa tương phản. 'Despite' và 'In spite of' phải đi với một danh từ hoặc cụm danh từ."}
+    ]
+  },
+  {
+    "id": "p5_passage_6", "part": 5, "testId": "p5_test_1", "passageText": null,
+    "questions": [
+      {"id": "p5_q6", "questionText": "The company's annual ------- will be released next week.", "options": ["(A) reporting", "(B) reporter", "(C) report", "(D) reportedly"], "correctAnswerIndex": 2, "explanation": "Sau tính từ 'annual', chúng ta cần một danh từ. 'report' (báo cáo) là danh từ phù hợp."}
+    ]
+  },
+
+
+  {
+    "id": "p6_passage_1", "part": 6, "testId": "p6_test_1", 
+    "passageText": "Public Announcement\n\nThe city's annual Spring Festival will take place at Central Park on Saturday, April 5. This year, we are excited to introduce a variety of new food vendors and live music performances. The festivities will begin at 11:00 A.M. and ------- (7) until 8:00 P.M.\n\nEntrance to the park is free for everyone. ------- (8). We encourage residents to use public transportation, as parking will be extremely limited. Several bus routes have been ------- (9) to include a stop directly in front of the park for the day.\n\nWe are confident that this year's festival will be the best one yet. We look forward to celebrating with all of you and enjoying the wonderful sense of ------- (10) that this event brings to our city.",
+    "questions": [
+      {"id": "p6_q7", "questionText": "Câu (7)", "options": ["(A) continue", "(B) continued", "(C) continues", "(D) continuing"], "correctAnswerIndex": 0, "explanation": "Sau động từ khuyết thiếu 'will', chúng ta cần một động từ nguyên mẫu. 'continue' (tiếp tục) là lựa chọn đúng."},
+      {"id": "p6_q8", "questionText": "Câu (8)", "options": ["(A) Please keep the park clean.", "(B) The weather is expected to be sunny.", "(C) Last year's event was very popular.", "(D) Tickets must be purchased online."], "correctAnswerIndex": 0, "explanation": "Câu này là một lời kêu gọi, nhắc nhở cộng đồng, phù hợp với ngữ cảnh của một thông báo công cộng về sự kiện tại công viên."},
+      {"id": "p6_q9", "questionText": "Câu (9)", "options": ["(A) modified", "(B) created", "(C) canceled", "(D) reduced"], "correctAnswerIndex": 0, "explanation": "'Modified' (được sửa đổi) là từ hợp lý nhất, có nghĩa là các tuyến xe buýt đã được điều chỉnh để thêm một điểm dừng mới."},
+      {"id": "p6_q10", "questionText": "Câu (10)", "options": ["(A) competitive", "(B) competition", "(C) community", "(D) communication"], "correctAnswerIndex": 2, "explanation": "Sự kiện lễ hội mang lại 'cảm giác cộng đồng' (sense of community)."}
+    ]
+  },
+  
+
+  {
+    "id": "p7_passage_1", "part": 7, "testId": "p7_test_1",
+    "passageText": "Notice to all tenants of the Westgate Building\n\nPlease be advised that the water will be shut off for emergency repairs on Thursday, October 24, from 1:00 P.M. to approximately 4:00 P.M. This shutdown is necessary to repair a leak that was discovered in the main water line on the first floor.\n\nDuring this time, water will not be available in any of the building's apartments. This includes taps, showers, and toilets. We strongly recommend that you store some water in advance for essential needs.\n\nWe understand that this is an inconvenience and we appreciate your patience and understanding as we work to resolve this issue as quickly as possible. We will send out another notice once the repairs are complete and the water service has been restored.",
+    "questions": [
+      {"id": "p7_q1", "questionText": "What is the purpose of this notice?", "options": ["(A) To announce a rent increase", "(B) To inform residents about a water shutdown", "(C) To advertise available apartments", "(D) To invite tenants to a building event"], "correctAnswerIndex": 1, "explanation": "Thông báo có tiêu đề và nội dung rõ ràng về việc nước sẽ bị ngắt (water will be shut off)."},
+      {"id": "p7_q2", "questionText": "For how long is the water expected to be unavailable?", "options": ["(A) For about one hour", "(B) For about three hours", "(C) For the entire day", "(D) For the whole week"], "correctAnswerIndex": 1, "explanation": "Thông báo nói rằng nước sẽ bị ngắt từ 1:00 P.M. đến khoảng 4:00 P.M., tức là khoảng 3 giờ đồng hồ."}
+    ]
+  }
+]
