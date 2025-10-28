@@ -25,7 +25,10 @@ dependencies:
   firebase_auth: ^6.1.0
   connectivity_plus: ^7.0.0
   image_picker: ^1.0.4  # ✅ Thêm để chọn ảnh
-  
+  flutter_tts: ^4.0.2  # ✅ Thêm để phát âm
+  translator: 1.0.0  # ✅ Thêm để dịch văn bản
+  flip_card: ^0.6.0  # ✅ Thêm để tạo thẻ lật
+  uuid: ^3.0.7  # ✅ Thêm để tạo ID duy nhất
 dev_dependencies:
   flutter_test:
     sdk: flutter

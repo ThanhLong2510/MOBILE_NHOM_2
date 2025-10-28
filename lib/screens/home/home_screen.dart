@@ -3,10 +3,18 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../config/colors.dart';
+import '../roadmap/roadmap_selection_screen.dart';
+import '../vocabulary/vocabulary_topics_screen.dart';
+import '../flashcard/flashcard_home_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -65,29 +73,19 @@ class HomeScreen extends StatelessWidget {
                 // Roadmap Section
                 _buildSectionTitle('Lộ trình học TOEIC'),
                 const SizedBox(height: 16),
-                _buildRoadmapCard(
-                  context,
-                  title: 'Roadmap TOEIC',
-                  description: 'Các ngữ pháp cơ bản + xuất hiện trong TOEIC',
-                  icon: Icons.map_outlined,
-                  color: Colors.blue,
-                  onTap: () => context.push('/roadmap'), // ✅ Link đến roadmap
-                ),
-
-                const SizedBox(height: 32),
-
-                // Grammar Lesson
-                _buildSectionTitle('Ngữ pháp'),
-                const SizedBox(height: 16),
                 _buildFeatureCard(
-                  context,
-                  title: 'Bài luyện tập ngữ pháp',
-                  description: 'Mỗi bài ngữ pháp sẽ có 1 bài luyện tập về ngữ pháp đó',
-                  icon: Icons.book_outlined,
-                  color: Colors.green,
+                  context: context,
+                  title: 'Roadmap TOEIC',
+                  subtitle: 'Các ngữ pháp cơ bản + xuất hiện\ntrong TOEIC',
+                  icon: Icons.map_outlined,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.blue,
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Coming soon!')),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const RoadmapSelectionScreen(),
+                      ),
                     );
                   },
                 ),
@@ -98,32 +96,40 @@ class HomeScreen extends StatelessWidget {
                 _buildSectionTitle('Từ vựng'),
                 const SizedBox(height: 16),
                 _buildFeatureCard(
-                  context,
+                  context: context,
                   title: 'Từ vựng theo chủ đề',
-                  description: 'Các màn hình về các chủ đề thường ra trong TOEIC',
-                  icon: Icons.library_books_outlined,
-                  color: Colors.orange,
+                  subtitle: 'Các màn hình về các chủ đề thường\nra trong TOEIC',
+                  icon: Icons.article_outlined,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.orange,
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Coming soon!')),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const VocabularyTopicsScreen(),
+                      ),
                     );
                   },
                 ),
 
                 const SizedBox(height: 32),
 
-                // Screens Section
-                _buildSectionTitle('Màn hình các từ vựng'),
+                // Flashcard Section
+                _buildSectionTitle('Flashcards'),
                 const SizedBox(height: 16),
                 _buildFeatureCard(
-                  context,
-                  title: 'Danh sách từ vựng',
-                  description: 'Xem và ôn tập các từ vựng đã học',
-                  icon: Icons.list_alt_outlined,
-                  color: Colors.purple,
+                  context: context,
+                  title: 'Học với Flashcards',
+                  subtitle: 'Tạo và học từ vựng theo cách riêng\ncủa bạn',
+                  icon: Icons.style,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.purple,
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Coming soon!')),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const FlashCardHomeScreen(),
+                      ),
                     );
                   },
                 ),
@@ -148,29 +154,27 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRoadmapCard(
-    BuildContext context, {
+  Widget _buildFeatureCard({
+    required BuildContext context,
     required String title,
-    required String description,
+    required String subtitle,
     required IconData icon,
-    required Color color,
+    required Color iconColor,
+    required Color backgroundColor,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [color, color.withOpacity(0.7)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: backgroundColor,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.3),
-              blurRadius: 15,
+              color: backgroundColor.withOpacity(0.3),
+              blurRadius: 10,
               offset: const Offset(0, 5),
             ),
           ],
@@ -178,105 +182,47 @@ class HomeScreen extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(icon, color: Colors.white, size: 40),
+              child: Icon(
+                icon,
+                size: 35,
+                color: iconColor,
+              ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 20),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.inter(
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 5),
                   Text(
-                    description,
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 14,
                       color: Colors.white.withOpacity(0.9),
-                      height: 1.4,
+                      height: 1.3,
                     ),
                   ),
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios, color: Colors.white, size: 20),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFeatureCard(
-    BuildContext context, {
-    required String title,
-    required String description,
-    required IconData icon,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.3), width: 2),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.white.withOpacity(0.8),
+              size: 20,
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: color, size: 32),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    description,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                      height: 1.4,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(Icons.chevron_right, color: color, size: 24),
           ],
         ),
       ),

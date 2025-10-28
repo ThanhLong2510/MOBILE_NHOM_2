@@ -4,22 +4,25 @@ import '../../config/colors.dart';
 import '../../models/lesson_model.dart';
 import '../../data/lessons/grammar_lessons.dart';
 import '../../data/lessons/vocabulary_lessons.dart';
-import '../../data/lessons/practice_lessons.dart'; // ✅ Thêm dòng này
+import '../../data/lessons/practice_lessons.dart';
 import '../../services/progress_service.dart';
 
 class LessonDetailScreen extends StatelessWidget {
   final String lessonId;
   final String? topicId;
+  final String? roadmapId;  // ✅ Thêm
+  final String? moduleId;   // ✅ Thêm
 
   const LessonDetailScreen({
     super.key,
     required this.lessonId,
     this.topicId,
+    this.roadmapId,  // ✅ Thêm
+    this.moduleId,   // ✅ Thêm
   });
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Thử lấy từ grammar, vocabulary hoặc practice
     final lesson = GrammarLessons.getLessonById(lessonId) ?? 
                    VocabularyLessons.getLessonById(lessonId) ??
                    PracticeLessons.getLessonById(lessonId);
@@ -37,12 +40,11 @@ class LessonDetailScreen extends StatelessWidget {
       );
     }
 
-    // Nếu là bài practice và có exercises, chuyển thẳng sang màn hình bài tập
+    // Nếu là bài practice, chuyển thẳng sang bài tập
     if (lesson.type == 'practice' && 
         lesson.content.exercises != null && 
         lesson.content.exercises!.isNotEmpty) {
       
-      // Đợi build xong rồi navigate
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(
           context,
@@ -51,6 +53,8 @@ class LessonDetailScreen extends StatelessWidget {
               exercises: lesson.content.exercises!,
               lessonTitle: lesson.title,
               topicId: topicId,
+              roadmapId: roadmapId,  // ✅ Truyền
+              moduleId: moduleId,    // ✅ Truyền
             ),
           ),
         );
@@ -141,6 +145,8 @@ class LessonDetailScreen extends StatelessWidget {
                               exercises: lesson.content.exercises!,
                               lessonTitle: lesson.title,
                               topicId: topicId,
+                              roadmapId: roadmapId,  // ✅ Truyền
+                              moduleId: moduleId,    // ✅ Truyền
                             ),
                           ),
                         );
@@ -174,8 +180,12 @@ class LessonDetailScreen extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () async {
-                          if (topicId != null) {
-                            await ProgressService.markTopicComplete(topicId!);
+                          if (topicId != null && roadmapId != null && moduleId != null) {
+                            await ProgressService.markTopicComplete(
+                              topicId: topicId!,
+                              roadmapId: roadmapId!,   // ✅ Thêm
+                              moduleId: moduleId!,     // ✅ Thêm
+                            );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
@@ -317,17 +327,21 @@ class LessonDetailScreen extends StatelessWidget {
   }
 }
 
-// Màn hình làm bài tập
+// ExerciseScreen - cập nhật method _showResult
 class ExerciseScreen extends StatefulWidget {
   final List<LessonExercise> exercises;
   final String lessonTitle;
-  final String? topicId; // ✅ Thêm topicId
+  final String? topicId;
+  final String? roadmapId;  // ✅ Thêm
+  final String? moduleId;   // ✅ Thêm
 
   const ExerciseScreen({
     super.key,
     required this.exercises,
     required this.lessonTitle,
-    this.topicId, // ✅ Nhận topicId
+    this.topicId,
+    this.roadmapId,  // ✅ Thêm
+    this.moduleId,   // ✅ Thêm
   });
 
   @override
@@ -364,12 +378,21 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
   }
 
   void _showResult() async {
-    final passScore = (widget.exercises.length * 0.7).ceil(); // 70% để pass
+    final passScore = (widget.exercises.length * 0.7).ceil();
     final isPassed = _correctCount >= passScore;
+    final scorePercent = (_correctCount / widget.exercises.length * 100).round();
     
-    // ✅ Nếu pass và có topicId, đánh dấu hoàn thành
-    if (isPassed && widget.topicId != null) {
-      await ProgressService.markTopicComplete(widget.topicId!);
+    // ✅ Lưu progress với đầy đủ thông tin
+    if (isPassed && 
+        widget.topicId != null && 
+        widget.roadmapId != null && 
+        widget.moduleId != null) {
+      await ProgressService.markTopicComplete(
+        topicId: widget.topicId!,
+        roadmapId: widget.roadmapId!,
+        moduleId: widget.moduleId!,
+        score: scorePercent,  // ✅ Lưu điểm số
+      );
     }
     
     if (!mounted) return;
@@ -389,7 +412,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Điểm: ${(_correctCount / widget.exercises.length * 100).toStringAsFixed(0)}%',
+              'Điểm: $scorePercent%',
               style: GoogleFonts.inter(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -426,8 +449,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context); // Đóng dialog
-              Navigator.pop(context, isPassed); // ✅ Trả về kết quả
+              Navigator.pop(context);
+              Navigator.pop(context, isPassed);
             },
             child: Text(isPassed ? 'Hoàn thành' : 'Đóng'),
           ),
@@ -551,16 +574,16 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                             ),
                           ),
                           if (_showExplanation && index == exercise.correctAnswer)
-                            Icon(Icons.check_circle, color: Colors.green),
+                            const Icon(Icons.check_circle, color: Colors.green),
                           if (_showExplanation && isSelected && !isCorrect)
-                            Icon(Icons.cancel, color: Colors.red),
+                            const Icon(Icons.cancel, color: Colors.red),
                         ],
                       ),
                     ),
                   ),
                 ),
               );
-          }),
+            }),
 
             const SizedBox(height: 16),
 

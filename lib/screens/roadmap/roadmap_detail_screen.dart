@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../config/colors.dart';
 import '../../data/roadmap_data.dart';
 import '../../models/roadmap_model.dart';
-import '../../services/progress_service.dart'; // ✅ Thêm import
+import '../../services/progress_service.dart';
 import '../lesson/lesson_detail_screen.dart';
 
 class RoadmapDetailScreen extends StatefulWidget {
@@ -19,20 +19,29 @@ class RoadmapDetailScreen extends StatefulWidget {
 class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
   Map<String, dynamic> _progress = {};
   bool _isLoading = true;
+  late RoadmapLevel _roadmap;
 
   @override
   void initState() {
     super.initState();
+    _roadmap = RoadmapData.getAllRoadmaps()
+        .firstWhere((r) => r.id == widget.roadmapId);
     _loadProgress();
   }
 
   Future<void> _loadProgress() async {
     setState(() => _isLoading = true);
     final progress = await ProgressService.getUserProgress();
-    setState(() {
-      _progress = progress;
-      _isLoading = false;
-    });
+    
+    // ✅ Debug
+    print('📊 Full Progress: $progress');
+    
+    if (mounted) {
+      setState(() {
+        _progress = progress;
+        _isLoading = false;
+      });
+    }
   }
 
   Color _hexToColor(String hex) {
@@ -42,15 +51,13 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final roadmap = RoadmapData.getAllRoadmaps()
-        .firstWhere((r) => r.id == widget.roadmapId);
-    final color = _hexToColor(roadmap.color);
+    final color = _hexToColor(_roadmap.color);
 
     if (_isLoading) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: Text(roadmap.title),
+          title: Text(_roadmap.title),
           backgroundColor: color,
         ),
         body: const Center(child: CircularProgressIndicator()),
@@ -67,7 +74,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
             backgroundColor: color,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
-                roadmap.title,
+                _roadmap.title,
                 style: GoogleFonts.inter(fontWeight: FontWeight.bold),
               ),
               background: Container(
@@ -80,7 +87,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
                 ),
                 child: Center(
                   child: Text(
-                    roadmap.icon,
+                    _roadmap.icon,
                     style: const TextStyle(fontSize: 80),
                   ),
                 ),
@@ -94,7 +101,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    roadmap.description,
+                    _roadmap.description,
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       color: AppColors.textSecondary,
@@ -102,7 +109,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  ...roadmap.modules.asMap().entries.map((entry) {
+                  ..._roadmap.modules.asMap().entries.map((entry) {
                     final index = entry.key;
                     final module = entry.value;
                     return _buildModuleCard(
@@ -127,16 +134,27 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
     int moduleNumber,
     Color color,
   ) {
-    // ✅ Tính progress thực từ Firestore
+    // ✅ Tính progress với dấu chấm
     int completedTopics = 0;
+    
     for (var topic in module.topics) {
-      if (_progress[topic.id]?['completed'] == true) {
+      // Dùng dấu chấm giống Firebase
+      final key = '${widget.roadmapId}.${module.id}.${topic.id}';
+      final topicData = _progress[key] as Map<String, dynamic>?;
+      
+      // ✅ Debug
+      print('🔑 Checking key: $key → $topicData');
+      
+      if (topicData?['completed'] == true) {
         completedTopics++;
       }
     }
     
     final totalTopics = module.topics.length;
     final progress = totalTopics > 0 ? completedTopics / totalTopics : 0.0;
+    
+    // ✅ Debug
+    print('📈 Module ${module.id}: $completedTopics/$totalTopics');
 
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
@@ -227,7 +245,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
                       ),
                     ),
                     Text(
-                      '$completedTopics/$totalTopics', // ✅ Hiển thị số thực
+                      '$completedTopics/$totalTopics',
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -240,7 +258,7 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: LinearProgressIndicator(
-                    value: progress, // ✅ Progress thực
+                    value: progress,
                     backgroundColor: color.withOpacity(0.2),
                     valueColor: AlwaysStoppedAnimation(color),
                     minHeight: 8,
@@ -251,7 +269,12 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
           ),
 
           // Topics
-          ...module.topics.map((topic) => _buildTopicTile(context, topic, color)),
+          ...module.topics.map((topic) => _buildTopicTile(
+            context,
+            topic,
+            color,
+            module.id,
+          )),
 
           const SizedBox(height: 8),
         ],
@@ -259,8 +282,18 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
     );
   }
 
-  Widget _buildTopicTile(BuildContext context, RoadmapTopic topic, Color color) {
-    final isCompleted = _progress[topic.id]?['completed'] ?? false; // ✅ Kiểm tra từ Firestore
+  Widget _buildTopicTile(
+    BuildContext context,
+    RoadmapTopic topic,
+    Color color,
+    String moduleId,
+  ) {
+    // ✅ Dùng dấu chấm
+    final key = '${widget.roadmapId}.$moduleId.${topic.id}';
+    final topicData = _progress[key] as Map<String, dynamic>?;
+    
+    final isCompleted = topicData?['completed'] == true;
+    final score = topicData?['score'] as int?;
     
     IconData icon;
     switch (topic.type) {
@@ -306,24 +339,34 @@ class _RoadmapDetailScreenState extends State<RoadmapDetailScreen> {
               : TextDecoration.none,
         ),
       ),
-      trailing: Icon(
+      subtitle: score != null
+          ? Text(
+              'Score: $score%',
+              style: GoogleFonts.inter(
+                fontSize: 12,
+                color: color,
+                fontWeight: FontWeight.w600,
+              ),
+            )
+          : null,
+      trailing: const Icon(
         Icons.chevron_right,
         color: Colors.grey,
       ),
       onTap: () async {
         if (topic.contentId != null) {
-          // ✅ Chuyển sang màn hình bài học và đợi kết quả
           final result = await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => LessonDetailScreen(
                 lessonId: topic.contentId!,
-                topicId: topic.id, // ✅ Truyền thêm topicId
+                topicId: topic.id,
+                roadmapId: widget.roadmapId,
+                moduleId: moduleId,
               ),
             ),
           );
           
-          // ✅ Nếu hoàn thành bài học, reload progress
           if (result == true) {
             _loadProgress();
           }

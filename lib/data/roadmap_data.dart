@@ -3,16 +3,17 @@ import '../models/roadmap_model.dart';
 class RoadmapData {
   static List<RoadmapLevel> getAllRoadmaps() {
     return [
-      // Roadmap 0-600
+      // ==================== BEGINNER ====================
       RoadmapLevel(
         id: 'beginner',
         title: 'Beginner (0 → 600)',
         description: 'Dành cho người mới bắt đầu, xây dựng nền tảng cơ bản',
+        icon: '🌱',
+        color: '#4CAF50',
         targetScoreMin: 0,
         targetScoreMax: 600,
-        color: '#4CAF50',
-        icon: '🌱',
         modules: [
+          // Module 1: Ngữ pháp cơ bản
           RoadmapModule(
             id: 'basic_grammar',
             title: 'Module 1: Ngữ pháp cơ bản',
@@ -42,14 +43,10 @@ class RoadmapData {
                 type: 'grammar',
                 contentId: 'g004',
               ),
-              RoadmapTopic(
-                id: 'basic_practice',
-                title: 'Bài tập tổng hợp', // ✅ Bài cuối Module 1
-                type: 'practice',
-                contentId: 'p001',
-              ),
             ],
           ),
+
+          // Module 2: Từ vựng cơ bản
           RoadmapModule(
             id: 'basic_vocabulary',
             title: 'Module 2: Từ vựng cơ bản',
@@ -75,44 +72,20 @@ class RoadmapData {
               ),
             ],
           ),
-          RoadmapModule(
-            id: 'part5_basic',
-            title: 'Module 3: Part 5 - Cơ bản',
-            description: 'Làm quen với Part 5',
-            topics: [
-              RoadmapTopic(
-                id: 'part5_intro',
-                title: 'Giới thiệu Part 5',
-                type: 'grammar',
-                contentId: 'g005',
-              ),
-              RoadmapTopic(
-                id: 'part5_verbs',
-                title: 'Các dạng động từ',
-                type: 'grammar',
-                contentId: 'g006',
-              ),
-              RoadmapTopic(
-                id: 'part5_practice_1',
-                title: 'Luyện tập Part 5 - Set 1', // ✅ Bài cuối Module 3
-                type: 'practice',
-                contentId: 'p5_test_1',
-              ),
-            ],
-          ),
         ],
       ),
 
-      // Roadmap 600-700+ (giữ nguyên)
+      // ==================== ✅ INTERMEDIATE ====================
       RoadmapLevel(
         id: 'intermediate',
         title: 'Intermediate (600 → 700+)',
         description: 'Nâng cao kiến thức và kỹ năng làm bài',
+        icon: '📚',
+        color: '#2196F3',
         targetScoreMin: 600,
         targetScoreMax: 700,
-        color: '#2196F3',
-        icon: '📚',
         modules: [
+          // ✅ MODULE 1: NGỮ PHÁP NÂNG CAO
           RoadmapModule(
             id: 'advanced_grammar',
             title: 'Module 1: Ngữ pháp nâng cao',
@@ -122,28 +95,30 @@ class RoadmapData {
                 id: 'conditionals',
                 title: 'Câu điều kiện',
                 type: 'grammar',
-                contentId: 'g007',
+                contentId: 'g101',
               ),
               RoadmapTopic(
                 id: 'passive_voice',
                 title: 'Câu bị động',
                 type: 'grammar',
-                contentId: 'g008',
+                contentId: 'g102',
               ),
               RoadmapTopic(
                 id: 'relative_clauses',
                 title: 'Mệnh đề quan hệ',
                 type: 'grammar',
-                contentId: 'g009',
+                contentId: 'g103',
               ),
               RoadmapTopic(
                 id: 'advanced_practice',
                 title: 'Bài tập nâng cao',
                 type: 'practice',
-                contentId: 'p002',
+                contentId: 'g104',
               ),
             ],
           ),
+
+          // ✅ MODULE 2: TỪ VỰNG NÂNG CAO (MỚI)
           RoadmapModule(
             id: 'advanced_vocabulary',
             title: 'Module 2: Từ vựng nâng cao',
@@ -153,113 +128,19 @@ class RoadmapData {
                 id: 'finance_vocab',
                 title: 'Từ vựng tài chính',
                 type: 'vocabulary',
-                contentId: 'v004',
+                contentId: 'v101',
               ),
               RoadmapTopic(
                 id: 'marketing_vocab',
                 title: 'Từ vựng marketing',
                 type: 'vocabulary',
-                contentId: 'v005',
+                contentId: 'v102',
               ),
               RoadmapTopic(
                 id: 'hr_vocab',
                 title: 'Từ vựng nhân sự',
                 type: 'vocabulary',
-                contentId: 'v006',
-              ),
-            ],
-          ),
-          RoadmapModule(
-            id: 'part6_7',
-            title: 'Module 3: Part 6 & 7 - Chiến lược',
-            description: 'Kỹ năng đọc hiểu nâng cao',
-            topics: [
-              RoadmapTopic(
-                id: 'part6_strategy',
-                title: 'Chiến lược Part 6',
-                type: 'grammar',
-                contentId: 'g010',
-              ),
-              RoadmapTopic(
-                id: 'part7_strategy',
-                title: 'Chiến lược Part 7',
-                type: 'grammar',
-                contentId: 'g011',
-              ),
-              RoadmapTopic(
-                id: 'part6_practice',
-                title: 'Luyện tập Part 6',
-                type: 'practice',
-                contentId: 'p6_test_1',
-              ),
-              RoadmapTopic(
-                id: 'part7_practice',
-                title: 'Luyện tập Part 7',
-                type: 'practice',
-                contentId: 'p7_test_1',
-              ),
-            ],
-          ),
-        ],
-      ),
-
-      // Roadmap 700+ (giữ nguyên)
-      RoadmapLevel(
-        id: 'advanced',
-        title: 'Advanced (700+)',
-        description: 'Hoàn thiện kỹ năng, hướng tới 900+',
-        targetScoreMin: 700,
-        targetScoreMax: 990,
-        color: '#FF9800',
-        icon: '🏆',
-        modules: [
-          RoadmapModule(
-            id: 'mastery_grammar',
-            title: 'Module 1: Ngữ pháp chuyên sâu',
-            description: 'Các điểm ngữ pháp khó',
-            topics: [
-              RoadmapTopic(
-                id: 'advanced_conditionals',
-                title: 'Câu điều kiện phức tạp',
-                type: 'grammar',
-                contentId: 'g012',
-              ),
-              RoadmapTopic(
-                id: 'inversion',
-                title: 'Đảo ngữ',
-                type: 'grammar',
-                contentId: 'g013',
-              ),
-              RoadmapTopic(
-                id: 'subjunctive',
-                title: 'Câu giả định',
-                type: 'grammar',
-                contentId: 'g014',
-              ),
-            ],
-          ),
-          RoadmapModule(
-            id: 'speed_accuracy',
-            title: 'Module 2: Tốc độ & Độ chính xác',
-            description: 'Luyện tập thời gian thực',
-            topics: [
-              RoadmapTopic(
-                id: 'speed_reading',
-                title: 'Đọc nhanh',
-                type: 'practice',
-                contentId: 'p003',
-              ),
-              RoadmapTopic(
-                id: 'full_test_1',
-                title: 'Full Test 1',
-                type: 'practice',
-                contentId: 'full_01',
-              ),
-              RoadmapTopic(
-                id: 'full_test_2',
-                title: 'Full Test 2',
-                type: 'practice',
-                contentId: 'full_02',
+                contentId: 'v103',
               ),
             ],
           ),
