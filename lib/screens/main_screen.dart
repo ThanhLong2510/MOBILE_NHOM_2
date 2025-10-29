@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:toeic_practice_app/screens/auth/profile_screen.dart';
 import '../config/colors.dart';
 import '../services/progress_service.dart'; // ✅ Thêm dòng này
 import 'home/home_screen.dart'; // ✅ Thêm import
 import 'practice/practice_screen.dart';
-import 'auth/profile_screen.dart';
+import 'stats/stats_screen.dart'; // ✅ IMPORT
+import 'history/history_screen.dart';
+
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,13 +22,18 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = [
-    const HomeScreen(), // ✅ Thay đổi từ placeholder
-    const PracticeScreen(),
-    Container(), // Stats (Coming soon)
-    Container(), // History (Coming soon)
-    const ProfileScreen(),
+  // ✅ THÊM StatsScreen VÀO DANH SÁCH
+  static const List<Widget> _screens = [
+    HomeScreen(),
+    PracticeScreen(),
+    StatsScreen(), // ✅ THÊM
+    HistoryScreen(),
+    ProfileScreen(),
   ];
+
+  void _onItemTapped(int index) {
+    setState(() => _selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,38 +41,58 @@ class _MainScreenState extends State<MainScreen> {
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: AppColors.primary,
+        selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
-        selectedLabelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600),
-        unselectedLabelStyle: GoogleFonts.inter(),
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.school),
-            label: 'Practice',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.bar_chart),
-            label: 'Stats',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.history),
-            label: 'History',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.play_circle_outline), label: 'Practice'),
+          BottomNavigationBarItem(icon: Icon(Icons.analytics), label: 'Stats'),
+          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
+      ),
+    );
+  }
+}
+
+// Stats Tab (giữ nguyên hoặc dùng Statistics Screen)
+class StatsTab extends StatelessWidget {
+  const StatsTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'Statistics',
+          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: AppColors.primary,
+        automaticallyImplyLeading: false,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.bar_chart, size: 100, color: Colors.grey[300]),
+            const SizedBox(height: 20),
+            Text(
+              'Statistics Screen',
+              style: GoogleFonts.inter(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.grey[700],
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Coming Soon',
+              style: TextStyle(fontSize: 16, color: Colors.grey[500]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -223,27 +251,7 @@ class PracticeTab extends StatelessWidget {
 }
 
 // Stats Tab
-class StatsTab extends StatelessWidget {
-  const StatsTab({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          'Statistics',
-          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-      ),
-      body: const Center(
-        child: Text('Statistics Screen'),
-      ),
-    );
-  }
-}
 
 // History Tab
 class HistoryTab extends StatelessWidget {

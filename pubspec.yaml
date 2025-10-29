@@ -29,6 +29,8 @@ dependencies:
   translator: 1.0.0  # ✅ Thêm để dịch văn bản
   flip_card: ^0.6.0  # ✅ Thêm để tạo thẻ lật
   uuid: ^3.0.7  # ✅ Thêm để tạo ID duy nhất
+  fl_chart: ^1.1.1  # ✅ Thêm để hiển thị biểu đồ
+  intl: ^0.18.1  # ✅ Thêm để định dạng ngày tháng và số
 dev_dependencies:
   flutter_test:
     sdk: flutter

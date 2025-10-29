@@ -11,11 +11,11 @@ class ReadingTestScreen extends StatefulWidget {
   final int timeLimit;
 
   const ReadingTestScreen({
-    Key? key,  // ✅ Đảm bảo có key parameter
+    Key? key,
     required this.part,
     required this.testId,
     required this.timeLimit,
-  }) : super(key: key);  // ✅ Đảm bảo truyền key cho super
+  }) : super(key: key);
   
   @override
   State<ReadingTestScreen> createState() => _ReadingTestScreenState();
@@ -30,7 +30,6 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
   bool _isFlagsInitialized = false;
   bool _isSubmitted = false;
   
-  // Timer variables
   Timer? _timer;
   late int _remainingSeconds;
 
@@ -40,7 +39,6 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
     print('DEBUG: Loading test - Part: ${widget.part}, TestId: ${widget.testId}');
     _futurePassages = ReadingRepo.loadTestPassages(widget.part, widget.testId);
     
-    // Initialize timer
     _remainingSeconds = widget.timeLimit * 60;
     if (widget.timeLimit > 0) {
       _startTimer();
@@ -106,62 +104,160 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
     );
   }
 
-  void _submitTest() {
+  // ✅ SỬA HÀM NÀY - THÊM NAVIGATION
+  void _submitTest() async {
+    print('🔵 ========== _submitTest() START ==========');
+    
+    if (_isSubmitted) {
+      print('⚠️ Already submitted, returning');
+      return;
+    }
+    
+    print('🟢 Reading test submitted!');
     _timer?.cancel();
+    print('✅ Timer cancelled');
+    
     setState(() => _isSubmitted = true);
+    print('✅ State updated: _isSubmitted = true');
+    
+    try {
+      print('🔵 Awaiting _futurePassages...');
+      final passages = await _futurePassages;
+      print('✅ Passages loaded: ${passages.length} passages');
+      print('📋 Passages IDs: ${passages.map((p) => p.id).toList()}');
+      
+      final userAnswers = Map<String, int>.from(_userAnswers);
+      print('✅ UserAnswers: $userAnswers');
+      print('📋 Total answers: ${userAnswers.length}');
+      
+      if (!mounted) {
+        print('❌ Widget not mounted after loading passages!');
+        return;
+      }
+      print('✅ Widget still mounted');
+      
+      await Future.delayed(const Duration(milliseconds: 100));
+      print('✅ Delayed 100ms');
+      
+      if (!mounted) {
+        print('❌ Widget not mounted after delay!');
+        return;
+      }
+      print('✅ Widget still mounted after delay');
+
+      print('🟢 ========== NAVIGATING TO RESULT SCREEN ==========');
+      
+      // ✅ DÙNG pushAndRemoveUntil THAY VÌ pushReplacement
+      await Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (context) {
+            print('🟢 Building ReadingResultScreen...');
+            return ReadingResultScreen(
+              passages: passages,
+              userAnswers: userAnswers,
+              isFromHistory: false,
+              part: widget.part, // ✅ THÊM THAM SỐ NÀY
+            );
+          },
+        ),
+        (route) {
+          print('🔵 Checking route: ${route.settings.name ?? "unnamed"}, isFirst: ${route.isFirst}');
+          return route.isFirst; // ✅ GIỮ LẠI ROUTE ĐẦU TIÊN (HOME)
+        },
+      );
+      
+      print('✅ ========== NAVIGATION COMPLETED ==========');
+    } catch (e, stackTrace) {
+      print('❌ ========== ERROR IN _submitTest ==========');
+      print('❌ Error: $e');
+      print('❌ StackTrace: $stackTrace');
+    }
   }
 
   void _autoSubmit() {
     if (!_isSubmitted) {
       _submitTest();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Hết giờ! Bài thi đã được nộp tự động.')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Hết giờ! Bài thi đã được nộp tự động.')),
+        );
+      }
     }
-  }
-
-  void _navigateToResults() async {
-    final passages = await _futurePassages;
-    if (!mounted) return;
-    
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ReadingResultScreen(
-          passages: passages,
-          userAnswers: _userAnswers,
-        ),
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // ✅ SỬA NÚT BACK
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            showDialog(
+          onPressed: () async {
+            print('🔵 ========== BACK BUTTON PRESSED ==========');
+            
+            // ✅ KIỂM TRA TRẠNG THÁI
+            print('🔵 Current state: _isSubmitted = $_isSubmitted');
+            
+            final shouldExit = await showDialog<bool>(
               context: context,
+              barrierDismissible: false,
               builder: (dialogContext) => AlertDialog(
                 title: const Text('Xác nhận'),
                 content: const Text('Bạn có chắc muốn thoát? Kết quả sẽ không được lưu.'),
                 actions: [
                   TextButton(
-                    onPressed: () => Navigator.pop(dialogContext),
+                    onPressed: () {
+                      print('🟡 User chose CANCEL');
+                      Navigator.of(dialogContext).pop(false);
+                    },
                     child: const Text('Hủy'),
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pop(dialogContext);
-                      context.go('/');
+                      print('🔴 User chose EXIT');
+                      Navigator.of(dialogContext).pop(true);
                     },
                     child: const Text('Thoát', style: TextStyle(color: Colors.red)),
                   ),
                 ],
               ),
             );
+            
+            print('🟣 Dialog result: $shouldExit');
+            
+            if (shouldExit == true) {
+              print('🟠 Cancelling timer and exiting...');
+              _timer?.cancel();
+              
+              // ✅ ĐỢI DIALOG ĐÓNG HOÀN TOÀN
+              await Future.delayed(const Duration(milliseconds: 300));
+              
+              if (!mounted) {
+                print('⚠️ Widget not mounted after dialog close');
+                return;
+              }
+              
+              print('✅ Widget still mounted');
+              
+              try {
+                print('🔵 Method 1: Using context.go("/")');
+                context.go('/');
+                print('✅ context.go("/") executed');
+              } catch (e) {
+                print('❌ context.go failed: $e');
+                print('🔵 Method 2: Trying popUntil as fallback');
+                try {
+                  Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
+                  print('✅ popUntil executed');
+                } catch (e2) {
+                  print('❌ popUntil also failed: $e2');
+                }
+              }
+            } else {
+              print('🟢 User cancelled exit');
+            }
+            
+            print('🔵 ========== BACK HANDLER END ==========');
           },
         ),
         title: Text('Làm bài Part ${widget.part}'),
@@ -177,15 +273,6 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
               ),
             ),
           
-          // ✅ XÓA PHẦN NÀY
-          // if (_isSubmitted)
-          //   TextButton(
-          //     onPressed: _navigateToResults,
-          //     child: const Text('Xem kết quả', style: TextStyle(color: Colors.white)),
-          //   )
-          // else
-          
-          // ✅ CHỈ GIỮ LẠI NÚT NỘP BÀI
           if (!_isSubmitted)
             IconButton(
               icon: const Icon(Icons.check_circle_outline),
@@ -197,7 +284,6 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
       body: FutureBuilder<List<ReadingPassage>>(
         future: _futurePassages,
         builder: (context, snapshot) {
-          // ✨ THÊM LẠI PHẦN BUILD UI BỊ THIẾU ✨
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
@@ -244,11 +330,11 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
             Color borderColor = _currentPage == index ? Colors.blue : Colors.grey.shade400;
 
             if (_flags.length > index && _flags[index]) {
-              color = Colors.yellow; // ✅ Đánh dấu cờ
+              color = Colors.yellow;
             } else if (_userAnswers.containsKey(questionId)) {
-              color = Colors.green; // ✅ Đã trả lời
+              color = Colors.green;
             } else {
-              color = Colors.white; // ✅ Chưa trả lời
+              color = Colors.white;
             }
 
             return GestureDetector(
@@ -273,9 +359,7 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
   
   Widget _buildQuestionCard(ReadingQuestion question, int index, List<ReadingPassage> passages) {
     final selectedAnswer = _userAnswers[question.id];
-    final isCorrect = selectedAnswer == question.correctAnswerIndex;
     
-    // ✅ Tìm passage chứa question này
     ReadingPassage? currentPassage;
     for (var passage in passages) {
       if (passage.questions.any((q) => q.id == question.id)) {
@@ -293,7 +377,6 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ✅ Hiển thị passage text cho Part 6, 7
               if (currentPassage != null && 
                   currentPassage.passageText != null && 
                   currentPassage.passageText!.isNotEmpty) ...[
@@ -333,41 +416,17 @@ class _ReadingTestScreenState extends State<ReadingTestScreen> {
                 ],
               ),
               const SizedBox(height: 20),
+              
               ...List.generate(question.options.length, (i) {
                 return RadioListTile<int>(
                   title: Text(question.options[i]),
                   value: i,
                   groupValue: selectedAnswer,
-                  onChanged: _isSubmitted ? null : (value) {
+                  onChanged: (value) {
                     if (value != null) _selectAnswer(question.id, value);
                   },
                 );
               }),
-
-              if (_isSubmitted) ...[
-                const Divider(height: 30),
-                if (selectedAnswer != null) ...[
-                  Text(
-                    isCorrect ? '✓ Trả lời đúng' : '✗ Trả lời sai',
-                    style: TextStyle(
-                      color: isCorrect ? Colors.green : Colors.red,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  )
-                ] else ...[
-                  const Text(
-                    '⊘ Bạn chưa trả lời câu này',
-                    style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
-                  )
-                ],
-                const SizedBox(height: 8),
-                Text('Đáp án đúng: ${question.options[question.correctAnswerIndex]}'),
-                if (question.explanation != null && question.explanation!.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  const Text('Giải thích:', style: TextStyle(fontWeight: FontWeight.bold)),
-                  Text(question.explanation!),
-                ]
-              ]
             ],
           ),
         ),

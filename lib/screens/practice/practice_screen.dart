@@ -7,6 +7,9 @@ import 'package:toeic_practice_app/screens/listening/parts/part_detail_screen.da
 import '../../config/colors.dart';
 import 'package:go_router/go_router.dart';
 import '../reading/test_selection_screen.dart';
+// Thêm import
+import '../../services/history_service.dart';
+
 // ✨ SỬA: Chuyển thành StatelessWidget vì không cần quản lý trạng thái tab nữa
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key});
@@ -219,6 +222,47 @@ class PracticeScreen extends StatelessWidget {
           onTap: onTap,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
+      ),
+    );
+  }
+
+  // Hàm hoàn thành bài luyện tập
+  Future<void> _onPracticeComplete(BuildContext context) async {
+    // Tính điểm (code của bạn)
+    int correctCount = 0;
+    int totalQuestions = 10; // Ví dụ
+    
+    // ... logic tính điểm ...
+
+    // ✅ LƯU LỊCH SỬ
+    await HistoryService.savePracticeHistory(
+      title: 'Luyện tập TOEIC', // Hoặc tên bài cụ thể
+      score: correctCount,
+      total: totalQuestions,
+      partName: 'Part 5', // Tùy chỉnh theo part đang luyện
+    );
+
+    // Hiển thị kết quả
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Kết quả bài thi'),
+        content: Column(
+          children: [
+            Text('ĐÚNG: $correctCount'),
+            Text('SAI: ${totalQuestions - correctCount}'),
+            Text('TỔNG ĐIỂM: ${((correctCount / totalQuestions) * 100).toStringAsFixed(0)}%'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            child: const Text('Đóng'),
+          ),
+        ],
       ),
     );
   }

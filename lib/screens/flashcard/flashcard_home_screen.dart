@@ -24,12 +24,10 @@ class FlashCardHomeScreen extends StatelessWidget {
       body: StreamBuilder<List<FlashCardSet>>(
         stream: FlashCardService.streamUserFlashCardSets(),
         builder: (context, snapshot) {
-          // Loading
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          // Error
           if (snapshot.hasError) {
             return Center(
               child: Column(
@@ -46,7 +44,6 @@ class FlashCardHomeScreen extends StatelessWidget {
             );
           }
 
-          // Empty
           final sets = snapshot.data ?? [];
           if (sets.isEmpty) {
             return Center(
@@ -73,7 +70,6 @@ class FlashCardHomeScreen extends StatelessWidget {
             );
           }
 
-          // List
           return ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: sets.length,
@@ -118,11 +114,13 @@ class FlashCardHomeScreen extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: () {
-            // Vào màn hình học
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => FlashCardStudyScreen(setId: set.id, setTitle: set.title),
+                builder: (context) => FlashCardStudyScreen(
+                  setId: set.id,
+                  setTitle: set.title,
+                ),
               ),
             );
           },
@@ -133,7 +131,6 @@ class FlashCardHomeScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    // Icon
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -147,8 +144,6 @@ class FlashCardHomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 16),
-
-                    // Title
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,12 +168,10 @@ class FlashCardHomeScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Menu button
                     PopupMenuButton<String>(
                       icon: Icon(Icons.more_vert, color: Colors.grey[600]),
                       onSelected: (value) async {
                         if (value == 'edit') {
-                          // Chỉnh sửa
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -186,12 +179,14 @@ class FlashCardHomeScreen extends StatelessWidget {
                             ),
                           );
                         } else if (value == 'delete') {
-                          // Xóa
                           final confirm = await showDialog<bool>(
                             context: context,
                             builder: (context) => AlertDialog(
                               title: const Text('Xác nhận xóa'),
-                              content: Text('Bạn có chắc muốn xóa bộ thẻ "${set.title}"?\n\nToàn bộ ${set.cardCount} thẻ sẽ bị xóa!'),
+                              content: Text(
+                                'Bạn có chắc muốn xóa bộ thẻ "${set.title}"?\n\n'
+                                'Toàn bộ ${set.cardCount} thẻ sẽ bị xóa!',
+                              ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(context, false),
@@ -208,7 +203,7 @@ class FlashCardHomeScreen extends StatelessWidget {
                             ),
                           );
 
-                          if (confirm == true) {
+                          if (confirm == true && context.mounted) {
                             await FlashCardService.deleteFlashCardSet(set.id);
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -246,8 +241,6 @@ class FlashCardHomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-
-                // Description
                 if (set.description != null && set.description!.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Text(
@@ -261,10 +254,7 @@ class FlashCardHomeScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-
                 const SizedBox(height: 12),
-
-                // Footer
                 Row(
                   children: [
                     Icon(Icons.access_time, size: 16, color: Colors.grey[500]),

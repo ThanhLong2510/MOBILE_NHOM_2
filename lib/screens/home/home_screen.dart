@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:toeic_practice_app/notebook/notebook_screen.dart';
 import '../../config/colors.dart';
 import '../roadmap/roadmap_selection_screen.dart';
 import '../vocabulary/vocabulary_topics_screen.dart';
 import '../flashcard/flashcard_home_screen.dart';
+ // ⭐ THÊM IMPORT NÀY
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -129,6 +131,28 @@ class _HomeScreenState extends State<HomeScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => const FlashCardHomeScreen(),
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 32),
+
+                // Notebook Section
+                _buildSectionTitle('Sổ Tay'),
+                const SizedBox(height: 16),
+                _buildFeatureCard(
+                  context: context,
+                  title: '📝 Sổ Tay',
+                  subtitle: 'Ghi chú và lưu trữ thông tin\nquan trọng của bạn',
+                  icon: Icons.menu_book,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.orange,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const NotebookScreen(),
                       ),
                     );
                   },
