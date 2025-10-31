@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
-
+import 'services/notification_service.dart';
 import 'firebase_options.dart';
 import 'config/theme.dart';
 import 'services/database_service.dart';
@@ -22,6 +22,8 @@ import 'screens/roadmap/roadmap_detail_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  await NotificationService.initialize();
   
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

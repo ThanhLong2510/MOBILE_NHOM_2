@@ -243,47 +243,101 @@ class _ClozeInterfaceState extends State<ClozeInterface> {
     final parts = transcript.split(regex);
     int controllerIndex = 0;
     
+    // ✅ TÍNH TOÁN KẾT QUẢ CỦA CẢ CÂU
     bool? sentenceHasError;
-    if (_hasChecked) {
-      sentenceHasError = _results.isNotEmpty && _results[sentenceIndex].contains(false);
+    if (_hasChecked && _results.isNotEmpty && sentenceIndex < _results.length) {
+      // Kiểm tra xem có ô nào SAI không
+      bool hasWrongAnswer = _results[sentenceIndex].any((result) => result == false);
+      // Kiểm tra xem TẤT CẢ đều ĐÚNG không
+      bool allCorrect = _results[sentenceIndex].every((result) => result == true);
+      
+      if (allCorrect) {
+        sentenceHasError = false; // Tất cả đúng → hiện dấu tích xanh
+      } else if (hasWrongAnswer) {
+        sentenceHasError = true;  // Có ít nhất 1 sai → hiện dấu X đỏ
+      } else {
+        sentenceHasError = null;  // Chưa điền đủ → không hiện gì
+      }
     }
     
+    // ✅ MÀU VIỀN CARD
     Color cardBorderColor = Colors.grey.shade300;
     if (sentenceHasError != null) {
       cardBorderColor = sentenceHasError ? Colors.red : Colors.green;
     }
 
+    // ✅ TẠO NỘI DUNG CÂU VỚI TEXTFIELD
     List<InlineSpan> children = [];
     for (int i = 0; i < parts.length; i++) {
       children.add(TextSpan(text: parts[i]));
+      
       if (i < parts.length - 1) {
         final int currentControllerIndex = controllerIndex;
-        final bool? result = _results.isNotEmpty ? _results[sentenceIndex][currentControllerIndex] : null;
         
+        // Lấy kết quả của ô này
+        bool? result;
+        if (_results.isNotEmpty && 
+            sentenceIndex < _results.length && 
+            currentControllerIndex < _results[sentenceIndex].length) {
+          result = _results[sentenceIndex][currentControllerIndex];
+        }
+        
+        // Tính độ rộng textfield
+        double fieldWidth = 100;
+        if (_correctAnswers.isNotEmpty && 
+            sentenceIndex < _correctAnswers.length && 
+            currentControllerIndex < _correctAnswers[sentenceIndex].length) {
+          fieldWidth = _correctAnswers[sentenceIndex][currentControllerIndex].length * 9.0 + 20;
+        }
+        
+        // TextField
         children.add(
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: SizedBox(
-              width: _correctAnswers.isNotEmpty ? _correctAnswers[sentenceIndex][currentControllerIndex].length * 9.0 + 20 : 100,
+              width: fieldWidth,
               child: TextField(
-                controller: _controllers.isNotEmpty ? _controllers[sentenceIndex][currentControllerIndex] : null,
+                controller: _controllers.isNotEmpty && 
+                            sentenceIndex < _controllers.length && 
+                            currentControllerIndex < _controllers[sentenceIndex].length
+                    ? _controllers[sentenceIndex][currentControllerIndex]
+                    : null,
                 readOnly: _hasChecked,
                 decoration: InputDecoration(
                   isDense: true,
                   contentPadding: const EdgeInsets.only(bottom: 2),
-                  enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: _hasChecked ? (result! ? Colors.green : Colors.red) : Colors.grey, width: 1.5)),
-                  focusedBorder: const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primary, width: 2)),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: _hasChecked 
+                          ? (result == true ? Colors.green : (result == false ? Colors.red : Colors.grey))
+                          : Colors.grey,
+                      width: 1.5
+                    )
+                  ),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: AppColors.primary, width: 2)
+                  ),
                 ),
               ),
             ),
           ),
         );
         
-        if (_hasChecked && _showCorrectAnswers && result == false) {
+        // ✅ HIỆN ĐÁP ÁN ĐÚNG (chỉ khi bật "Hiện đáp án đúng" và ô này SAI)
+        if (_hasChecked && 
+            _showCorrectAnswers && 
+            result == false &&
+            _correctAnswers.isNotEmpty && 
+            sentenceIndex < _correctAnswers.length && 
+            currentControllerIndex < _correctAnswers[sentenceIndex].length) {
           children.add(
             TextSpan(
               text: ' (${_correctAnswers[sentenceIndex][currentControllerIndex]})',
-              style: TextStyle(color: Colors.green.shade700, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic),
+              style: TextStyle(
+                color: Colors.green.shade700,
+                fontWeight: FontWeight.bold,
+                fontStyle: FontStyle.italic
+              ),
             )
           );
         }
@@ -291,6 +345,7 @@ class _ClozeInterfaceState extends State<ClozeInterface> {
       }
     }
 
+    // ✅ CARD VỚI ICON BÊN PHẢI
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
@@ -301,24 +356,42 @@ class _ClozeInterfaceState extends State<ClozeInterface> {
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // ✅ CHỮ CÁI (A, B, C...) nếu có nhiều câu
             if (_displayTranscripts.length > 1)
-              Text('${String.fromCharCode(65 + sentenceIndex)}. ', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Padding(
+                padding: const EdgeInsets.only(top: 4.0, right: 8.0),
+                child: Text(
+                  '${String.fromCharCode(65 + sentenceIndex)}. ',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+            
+            // ✅ NỘI DUNG CÂU
             Expanded(
               child: RichText(
                 text: TextSpan(
-                  style: GoogleFonts.inter(fontSize: 18, color: Colors.black87, height: 1.8),
+                  style: GoogleFonts.inter(
+                    fontSize: 18,
+                    color: Colors.black87,
+                    height: 1.8
+                  ),
                   children: children,
                 ),
               ),
             ),
-            if (_hasChecked)
+            
+            // ✅ ICON KẾT QUẢ (✓ hoặc ✗)
+            if (_hasChecked && sentenceHasError != null)
               Padding(
-                padding: const EdgeInsets.only(left: 8.0),
+                padding: const EdgeInsets.only(left: 12.0, top: 4.0),
                 child: Icon(
-                  sentenceHasError! ? Icons.cancel_outlined : Icons.check_circle_outline,
+                  sentenceHasError 
+                      ? Icons.close_rounded  // ✅ DẤU X KHI SAI
+                      : Icons.check_rounded,  // ✅ DẤU TÍCH KHI ĐÚNG
                   color: sentenceHasError ? Colors.red : Colors.green,
+                  size: 28,
                 ),
               )
           ],

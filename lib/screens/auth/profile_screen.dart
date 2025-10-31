@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../config/colors.dart';
+import '../../services/notification_service.dart'; // ✅ IMPORT
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -18,10 +19,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? _error;
   Map<String, dynamic>? _userData;
 
+  bool _reminderEnabled = false;
+  TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
+
   @override
   void initState() {
     super.initState();
     _loadUserData();
+    _loadReminderSettings();
   }
 
   Future<void> _loadUserData() async {
@@ -54,6 +59,89 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  Future<void> _loadReminderSettings() async {
+    final enabled = await NotificationService.isReminderEnabled();
+    final time = await NotificationService.getReminderTime();
+    
+    setState(() {
+      _reminderEnabled = enabled;
+      if (time != null) {
+        _reminderTime = TimeOfDay(hour: time['hour']!, minute: time['minute']!);
+      }
+    });
+  }
+
+  Future<void> _toggleReminder(bool value) async {
+    if (value) {
+      // Bật reminder
+      await NotificationService.scheduleDailyReminder(
+        hour: _reminderTime.hour,
+        minute: _reminderTime.minute,
+      );
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('✅ Đã bật nhắc nhở lúc ${_reminderTime.format(context)}'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } else {
+      // Tắt reminder
+      await NotificationService.cancelReminder();
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('🔕 Đã tắt nhắc nhở'),
+            backgroundColor: Colors.grey,
+          ),
+        );
+      }
+    }
+    
+    setState(() => _reminderEnabled = value);
+  }
+
+  Future<void> _pickReminderTime() async {
+    final pickedTime = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: Colors.blue,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (pickedTime != null) {
+      setState(() => _reminderTime = pickedTime);
+      
+      // Nếu reminder đang bật, cập nhật lại
+      if (_reminderEnabled) {
+        await NotificationService.scheduleDailyReminder(
+          hour: pickedTime.hour,
+          minute: pickedTime.minute,
+        );
+        
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('✅ Đã đổi giờ nhắc nhở sang ${pickedTime.format(context)}'),
+              backgroundColor: Colors.blue,
+            ),
+          );
+        }
       }
     }
   }
@@ -254,6 +342,88 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SnackBar(content: Text('Coming soon!')),
                             );
                           },
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        // Reminder Section
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 10,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Nhắc nhở học tập',
+                                style: GoogleFonts.inter(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    _reminderEnabled
+                                        ? 'Hàng ngày lúc ${_reminderTime.format(context)}'
+                                        : 'Chưa bật nhắc nhở',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 16,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                                  Switch(
+                                    value: _reminderEnabled,
+                                    onChanged: _toggleReminder,
+                                    activeColor: AppColors.primary,
+                                  ),
+                                ],
+                              ),
+                              if (_reminderEnabled) ...[
+                                const SizedBox(height: 12),
+                                GestureDetector(
+                                  onTap: _pickReminderTime,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12,
+                                      horizontal: 16,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primary,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(Icons.access_time, color: Colors.white),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          _reminderTime.format(context),
+                                          style: GoogleFonts.inter(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
 
                         const SizedBox(height: 20),

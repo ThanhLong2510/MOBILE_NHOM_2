@@ -31,6 +31,8 @@ dependencies:
   uuid: ^3.0.7  # ✅ Thêm để tạo ID duy nhất
   fl_chart: ^1.1.1  # ✅ Thêm để hiển thị biểu đồ
   intl: ^0.18.1  # ✅ Thêm để định dạng ngày tháng và số
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1  # ✅ Thêm để hiển thị thông báo cục bộ
 dev_dependencies:
   flutter_test:
     sdk: flutter
