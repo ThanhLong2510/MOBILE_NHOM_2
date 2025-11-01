@@ -17,6 +17,8 @@ class StatsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Thống Kê'),
+        backgroundColor: Color(0xFF5B7EEA),
+        foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: StreamBuilder<UserStats>(

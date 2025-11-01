@@ -1,10 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 /// Firebase Authentication & User Management Service
 class FirebaseService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  static final GoogleSignIn _googleSignIn = GoogleSignIn(); // ✅ Khai báo này
 
   // =========================
   //    AUTH STATE
@@ -25,7 +27,39 @@ class FirebaseService {
   // =========================
   //    AUTHENTICATION
   // =========================
-  
+    // ✅ GOOGLE SIGN IN
+  static Future<UserCredential> signInWithGoogle() async {
+    try {
+      // Trigger the authentication flow
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+
+      if (googleUser == null) {
+        // User canceled the sign-in
+        throw Exception('Google sign-in was cancelled');
+      }
+
+      // Obtain the auth details from the request
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+      // Create a new credential
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // Sign in to Firebase with the Google credential
+      return await _auth.signInWithCredential(credential);
+    } catch (e) {
+      throw Exception('Google sign-in failed: $e');
+    }
+  }
+
+  // ✅ SIGN OUT (cập nhật để logout cả Google)
+  static Future<void> signOut() async {
+    await _googleSignIn.signOut(); // Sign out from Google
+    await _auth.signOut(); // Sign out from Firebase
+  }
+
   /// Sign in with email and password
   static Future<UserCredential> signInWithEmail(
     String email,
@@ -93,17 +127,6 @@ class FirebaseService {
       return credential;
     } catch (e) {
       print('❌ Anonymous sign in failed: $e');
-      rethrow;
-    }
-  }
-
-  /// Sign out
-  static Future<void> signOut() async {
-    try {
-      await _auth.signOut();
-      print('✅ Signed out');
-    } catch (e) {
-      print('❌ Sign out failed: $e');
       rethrow;
     }
   }

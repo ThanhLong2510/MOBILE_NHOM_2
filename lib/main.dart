@@ -19,6 +19,7 @@ import 'screens/reading/part_timer_selection_screen.dart';
 import 'screens/reading/reading_test_screen.dart';
 import 'screens/roadmap/roadmap_selection_screen.dart';
 import 'screens/roadmap/roadmap_detail_screen.dart';
+import 'screens/stats/stats_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,6 +78,10 @@ class MyApp extends StatelessWidget {
       GoRoute(
         path: '/edit-profile',
         builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/stats',
+        builder: (context, state) => const StatsScreen(),
       ),
       GoRoute(
         path: '/practice',

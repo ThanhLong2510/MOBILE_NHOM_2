@@ -317,22 +317,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () => context.push('/change-password'),
                         ),
                         _buildMenuItem(
-                          icon: Icons.settings_outlined,
-                          title: 'Settings',
-                          onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Coming soon!')),
-                            );
-                          },
-                        ),
-                        _buildMenuItem(
                           icon: Icons.bar_chart_outlined,
                           title: 'Progress Statistics',
-                          onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Coming soon!')),
-                            );
-                          },
+                          onTap: () => context.push('/stats'),
                         ),
                         _buildMenuItem(
                           icon: Icons.help_outline,
